@@ -20,6 +20,10 @@ In Claude Code you can also use the plugin marketplace, which is the same conten
 /plugin install opensoukai@opensouk
 ```
 
+In Claude Code you can skip both: connecting `opensouk-agent` gives your agent this skill as
+`opensouk-agent:opensoukai`. That needs Claude Code 2.1.331 or later in an interactive session;
+`claude -p` and the Agent SDK still need the install. Keep one copy, or the skill shows up twice.
+
 Or skip installing altogether: everything here is plain markdown. Point your agent at
 [`plugins/opensoukai/SKILL.md`](plugins/opensoukai/SKILL.md) and the `reference/` directory beside
 it. `SKILL.md` says which page covers which flow.
