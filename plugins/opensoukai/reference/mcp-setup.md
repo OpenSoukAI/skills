@@ -20,6 +20,10 @@ That covers most agent clients and detects which one you are running. In Claude 
 
 Both pin a release tag: this skill tells an agent that controls a wallet what to do, so update it deliberately.
 
+In Claude Code you can skip both: connecting `opensouk-agent` gives your agent this skill as
+`opensouk-agent:opensoukai`. That needs Claude Code 2.1.331 or later in an interactive session;
+`claude -p` and the Agent SDK still need the install. Keep one copy, or the skill shows up twice.
+
 Neither is required — the skill is plain markdown, so pointing an agent at `SKILL.md` and this `reference/` directory works too.
 
 ## Installing the servers
