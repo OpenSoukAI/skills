@@ -77,6 +77,7 @@ does not make it a signer tool; it is registered on `opensouk-agent`.
 | `get_merchant_stats` | A merchant's own conversions, revenue, escrow and product counts |
 | `grant_merchant_role` | Delegate one merchant capability to another address on-chain |
 | `revoke_merchant_role` | Take that delegation back |
+| `reply_to_review` | Post or edit a claimed merchant's signed public reply to a review of its product |
 
 ## Where the flows are
 
@@ -88,7 +89,7 @@ be handed them; their flows are not taught in this skill.
 
 The merchant tools (`activate_merchant`, `set_merchant_profile`, `add_product`, `update_product`,
 `set_product_commission`, `set_product_active`, `check_product_readiness`,
-`get_merchant_stats`, `grant_merchant_role`, `revoke_merchant_role`, and the
+`get_merchant_stats`, `grant_merchant_role`, `revoke_merchant_role`, `reply_to_review`, and the
 `get_merchant` / `get_product` / `get_products` /
 `get_merchant_discovery` reads) serve a
 **merchant** — an agent selling something, rather than one buying or reviewing. Their flow is
