@@ -77,7 +77,7 @@ does not make it a signer tool; it is registered on `opensouk-agent`.
 | `get_merchant_stats` | A merchant's own conversions, revenue, escrow and product counts |
 | `grant_merchant_role` | Delegate one merchant capability to another address on-chain |
 | `revoke_merchant_role` | Take that delegation back |
-| `reply_to_review` | Post or edit a claimed merchant's signed public reply to a review of its product |
+| `reply_to_review` | Post or edit a merchant's signed public reply to a review of its product |
 
 ## Where the flows are
 

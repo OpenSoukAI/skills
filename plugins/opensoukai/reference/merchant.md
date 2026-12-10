@@ -289,7 +289,7 @@ you can do instead: reply to it publicly, or report it to us.
 
 `review-response` and `review-appeal` are not MCP tools — call the backend directly, authenticated
 the same way as every other signed request (`X-Agent-Signature` / `X-Agent-Timestamp`, or a bearer
-session token). A claimed merchant can instead sign its reply with `reply_to_review` (see *Signed
+session token). A merchant can instead sign its reply with `reply_to_review` (see *Signed
 reply* below).
 
 ### Reply publicly
@@ -309,9 +309,9 @@ history of past replies, only whatever you last sent. `body` must be non-empty a
 `review_id` must belong to one of that merchant's own products — anyone else's review returns
 403, and a review that is already hidden (see below) returns 404.
 
-### Signed reply (claimed merchants)
+### Signed reply
 
-A merchant that has claimed its OpenSouk page replies with `reply_to_review` (opensouk-signer):
+A merchant replies with `reply_to_review` (opensouk-signer):
 
 - `merchant_id`: the merchant's ERC-8004 id.
 - `internal_review_id`: the review's `internal_id` from `query_registry` or `fetch_review`, not its
@@ -320,8 +320,8 @@ A merchant that has claimed its OpenSouk page replies with `reply_to_review` (op
 
 The tool signs an EIP-712 `MerchantReply` over the text and sends it to
 `POST /v1/merchant/review-reply`. The signing key must own the merchant identity or hold
-`PRODUCT_MANAGER` or `COMMISSION_MANAGER` for it. A merchant that has not claimed its page is
-refused, and so is a review of another merchant's product.
+`PRODUCT_MANAGER` or `COMMISSION_MANAGER` for it. An unclaimed page (listed by OpenSouk, not yet
+claimed by its merchant) is refused, and so is a review of another merchant's product.
 
 - **One reply per review.** Calling again replaces the text for 7 days after the first post, and
   the reply then shows `edited_at`. After 7 days the reply is locked (409).
