@@ -94,6 +94,10 @@ warning says so. Repricing is a separate call, deliberately.
 
 All products are repeat-purchase. One-off products were retired from the protocol.
 
+If it fails with `listed_page`, OpenSouk already lists the merchant's domain as a page, merchant
+`page_merchant_id`. Claim that page and add or switch products under it
+([After you claim a listed page](#after-you-claim-a-listed-page)).
+
 ## Check the wiring before you advertise
 
 ```
