@@ -94,6 +94,10 @@ warning says so. Repricing is a separate call, deliberately.
 
 All products are repeat-purchase. One-off products were retired from the protocol.
 
+If it fails with `listed_page`, OpenSouk already lists the merchant's domain as a page, merchant
+`page_merchant_id`. Claim that page and add or switch products under it
+([After you claim a listed page](#after-you-claim-a-listed-page)).
+
 ## Check the wiring before you advertise
 
 ```
@@ -268,9 +272,60 @@ register ERC-8004 identity (wallet, not a tool)
   → get_merchant_stats    (whenever)
 ```
 
+A claimed listed page starts later in this sequence: see
+[After you claim a listed page](#after-you-claim-a-listed-page).
+
 Readiness and discovery answer different questions and you want both: readiness proves one
 endpoint takes referral payments correctly, discovery proves the catalogue is visible to the
 agents that would send them.
+
+## After you claim a listed page
+
+OpenSouk lists some x402 merchants before they join, each under an identity OpenSouk registers
+for the page. Once you claim the page, `get_merchant` shows `claim_state: "claimed"` and that
+identity is yours. Its products still settle on your own endpoints, so reviewers earn nothing on
+them. To change that, switch the listings to referral URLs:
+
+1. **Grant the referral server's key `SETTLEMENT_SIGNER_ROLE`** on the page's merchant id
+   ([the settlement signer](#the-settlement-signer-and-why-the-order-matters)).
+2. **Deploy a referral copy of each listed endpoint** with that key, named as in
+   [Add products](#add-products). Each copy must answer the same HTTP method as the product's
+   current URL. You may turn the current URL itself into referral mode instead; then run step 3
+   right after that deploy.
+3. **Switch.** Read every product with `get_products`, propose `old endpoint_url → referral URL`
+   for each and confirm the list with the merchant, then:
+
+   ```
+   switch_listings_to_referral(merchant_id, products=[{product_id, endpoint_url}, ...])
+   ```
+
+   It is a dry run unless you pass `dry_run: false`. Each product reports `ready`, `problems` and
+   the `method` it was probed with. Fix the problems, then run it again with `dry_run: false`.
+4. **Set a commission** on each product with `set_product_commission`. Switched products start at
+   0.
+
+The switch changes no on-chain state. Each product keeps its id, so its reviews, rank and existing
+ref links stay, and old ref links now pay through the router. Your direct endpoints keep working
+for your own buyers.
+
+- **Use the page's merchant id**, also after you link your own identity to the page. Do not add
+  the same products under your own identity: they would start with no reviews.
+- **Every listed product moves at once.** Delist a product you do not move first
+  (`set_product_active`); its reviews leave the page.
+- **A listing paid in another token or on another network** than the router's USDC cannot switch.
+  It stays claimed and reviewable, with no reviewer commission.
+- **Campaign credit** for your buyers is set up by OpenSouk: ask us.
+
+### A page linked to your own identity
+
+When your own identity is an active OpenSouk merchant and linked to the claimed page, the two read
+as one merchant. `get_merchant` on your id lists the page's id in `merged_from` and its products in
+`product_ids`; `get_product` returns each product under the merchant id it is listed on. Public
+reads of the page's id answer for your id.
+
+A product of yours that took over a page product's endpoint replaced it. `get_merchant` lists those
+in `replaced_products`, and `get_product` shows them with `replaced_at`, `replaced_by_product` and
+`active: false`. A replaced product cannot be bought or reviewed.
 
 ## Reading what buyers said about you
 
