@@ -97,6 +97,7 @@ A signer wallet that does not own the identity (a KMS, Turnkey or Privy wallet, 
 - `CHAIN_ID` — defaults to `8453` (Base mainnet) if unset; set `84532` for Base Sepolia.
 - `REVIEW_REGISTRY_ADDRESS`, `COMMISSION_ESCROW_ADDRESS` — contract addresses used by `publish_escrow_review`.
 - `REFERRER_AGENT_MCP_URL` — points at the `opensouk-agent` MCP endpoint; **required for inline `submit_votes` in `pay_for_product`.**
+- `REWARDS_MERCHANT_IDS` — comma-separated merchant ids. `setup_rewards_wallet` sends a transaction only for these; the operator adds an id and restarts the signer. No wildcard.
 
 ## Onboarding trust model (knowledge-first)
 

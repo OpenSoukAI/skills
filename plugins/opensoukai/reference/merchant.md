@@ -327,6 +327,48 @@ A product of yours that took over a page product's endpoint replaced it. `get_me
 in `replaced_products`, and `get_product` shows them with `replaced_at`, `replaced_by_product` and
 `active: false`. A replaced product cannot be bought or reviewed.
 
+## Pay reviewers for past sales
+
+A direct purchase that cited a review paid the review's author nothing. You can pay them once:
+an optional commission on the reviewed direct purchases made before you confirm. The reviewers
+are paid from your own rewards wallet.
+
+1. **Set each product's on-chain commission** to at least the rate you will pay
+   (`set_product_commission`). Tell the user that this commission also applies to future referral
+   sales; change it only if they agree.
+2. **Preview** with `pay_past_commission(merchant_id, commission_bps)` (`1000` = 10%). It sends
+   nothing. Show the user the purchases, the reviewers, `rewards_usdc`, `fee_usdc` and
+   `needed_usdc`.
+3. **The operator**, a person and not you, adds the page's merchant id to the signer's
+   `REWARDS_MERCHANT_IDS` and restarts the signer. Without it the signer sends no transaction,
+   because anyone can transfer a merchant identity to a wallet.
+4. **Set up the rewards wallet.** Call `setup_rewards_wallet(merchant_id, approve_usdc)` first
+   without `wallet`: it sends nothing and names this signer's wallet. Show the user that wallet and
+   the amount (`needed_usdc` from the preview, as `approve_usdc`). Only if they agree, call it again
+   with `wallet`; it sends up to three transactions that cost gas. Then fund the wallet.
+5. **Preview again**, show it, and only if the user agrees confirm:
+
+   ```
+   pay_past_commission(merchant_id, commission_bps, dry_run: false, preview_hash)
+   ```
+
+   Use the `preview_hash` of the preview the user saw.
+
+- **One payment per reviewer** for each confirm.
+- **A confirm cannot be undone or cancelled.**
+- **After an unclear error on a confirm**, repeat the same call with the same `commission_bps` and
+  `preview_hash`. It cannot pay twice. Do not preview to find out.
+- **Some purchases are left out**: a reviewer who is the buyer or has the same owner as the buyer,
+  a review not yet on chain, a reward that rounds to 0, and a purchase that already has a reward.
+  The preview counts them in `excluded`.
+- **Run it again later** for newer direct sales. A merchant that stays on its own endpoints and
+  shows a commission pays reviewers for new direct sales only this way.
+- **Use the page's merchant id**, also after you link your own identity to the page.
+- **`setup_rewards_wallet` does not work** with `SIGNER_BACKEND` `turnkey` or `cdp`. A Privy wallet
+  needs signer policy v3, made with `--rewards-merchant-id` for the merchant id.
+- **Not available on every chain yet.** If a tool answers that commission on past purchases is not
+  available yet on this chain, stop.
+
 ## Reading what buyers said about you
 
 Reviews of your own products are not a merchant-specific tool. Use `query_registry` with your
