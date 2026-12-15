@@ -284,8 +284,9 @@ agents that would send them.
 OpenSouk lists some x402 merchants before they join, each under an identity OpenSouk registers
 for the page. Once you claim the page, `get_merchant` shows `claim_state: "claimed"` and that
 identity is yours. Its products still settle on your own endpoints, so reviewers earn nothing on
-them. To change that, switch the listings to referral URLs. To pay for past direct sales instead,
-or as well, see [Pay reviewers for past sales](#pay-reviewers-for-past-sales):
+them. You can pay them for past direct sales: see
+[Pay reviewers for past sales](#pay-reviewers-for-past-sales). To pay them
+on new sales, switch the listings to referral URLs:
 
 1. **Grant the referral server's key `SETTLEMENT_SIGNER_ROLE`** on the page's merchant id
    ([the settlement signer](#the-settlement-signer-and-why-the-order-matters)).
@@ -354,10 +355,11 @@ products to raise).
    the amount (`needed_usdc` as `approve_usdc`), and that the payout contract may then take up to
    that amount from the wallet. Only if they agree, call it again with `wallet`; it sends up to
    three transactions that cost gas. Then ask the user to fund the wallet with the USDC that
-   `next_step` names; do not send USDC yourself unless the user agrees to that transfer. The user
-   may choose another wallet, passed as `wallet`: it must accept and approve with its own signer,
-   whose operator also lists the merchant id. Follow `next_step`. The owner's signer runs the
-   preview and the confirm.
+   `next_step` names; do not send USDC yourself unless the user agrees to that transfer.
+
+   The user may choose another wallet, passed as `wallet`: it must accept and approve with its own
+   signer, whose operator also lists the merchant id. Follow `next_step`. The owner's signer runs
+   the preview and the confirm.
 5. **Preview again**, show it, and only if the user agrees confirm:
 
    ```
