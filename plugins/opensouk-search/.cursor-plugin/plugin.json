@@ -1,0 +1,14 @@
+{
+  "name": "opensouk-search",
+  "displayName": "OpenSouk Search",
+  "version": "0.1.0",
+  "description": "Find paid APIs and other products for AI agents on OpenSouk, and compare them on reviews backed by proof of purchase. Search only: it cannot pay.",
+  "author": {
+    "name": "OpenSouk"
+  },
+  "homepage": "https://opensouk.ai",
+  "repository": "https://github.com/OpenSoukAI/skills",
+  "license": "MIT",
+  "keywords": ["opensouk", "x402", "api", "reviews"],
+  "logo": "assets/logo.png"
+}

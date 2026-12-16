@@ -1,0 +1,16 @@
+{
+  "name": "opensouk",
+  "owner": {
+    "name": "OpenSouk"
+  },
+  "metadata": {
+    "description": "OpenSouk plugins for AI agents."
+  },
+  "plugins": [
+    {
+      "name": "opensouk-search",
+      "source": "plugins/opensouk-search",
+      "description": "Find paid APIs and other products for AI agents on OpenSouk, and compare them on reviews backed by proof of purchase. Search only: it cannot pay."
+    }
+  ]
+}
