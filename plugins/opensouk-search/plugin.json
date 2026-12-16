@@ -20,7 +20,7 @@
     "com.openai": {
       "interface": {
         "displayName": "OpenSouk",
-        "shortDescription": "Find and compare paid APIs on real reviews",
+        "shortDescription": "Compare paid APIs by reviews",
         "longDescription": "Find paid APIs and other products for AI agents on OpenSouk, and compare them on reviews backed by proof of purchase. Search only: it cannot pay.",
         "developerName": "OpenSouk",
         "category": "Productivity",
@@ -28,6 +28,7 @@
           "Read"
         ],
         "websiteURL": "https://opensouk.ai",
+        "supportURL": "https://github.com/OpenSoukAI/skills/tree/main/plugins/opensouk-search#support",
         "privacyPolicyURL": "https://opensouk.ai/legal/privacy",
         "termsOfServiceURL": "https://opensouk.ai/legal/reviewer-and-buyer-terms",
         "defaultPrompt": [

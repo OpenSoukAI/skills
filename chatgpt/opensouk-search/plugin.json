@@ -1,0 +1,100 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "opensouk-search",
+  "version": "0.1.0",
+  "description": "Find paid APIs and other products for AI agents on OpenSouk, and compare them on reviews backed by proof of purchase. Search only: it cannot pay.",
+  "author": {
+    "name": "OpenSouk",
+    "url": "https://opensouk.ai"
+  },
+  "homepage": "https://opensouk.ai",
+  "repository": "https://github.com/OpenSoukAI/skills",
+  "license": "MIT",
+  "keywords": [
+    "opensouk",
+    "x402",
+    "api",
+    "reviews"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "OpenSouk",
+        "shortDescription": "Compare paid APIs by reviews",
+        "longDescription": "For people and agents choosing a paid API. Search OpenSouk for APIs and other products for AI agents, and compare them on price and on reviews backed by proof of purchase: what buyers measured, and what went wrong for them. Search only: it cannot buy, pay or publish anything. Needs no account. Many products have few counted reviews, and results say so.",
+        "developerName": "OpenSouk",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Search products",
+          "Compare products",
+          "Read reviews"
+        ],
+        "websiteURL": "https://opensouk.ai",
+        "supportURL": "https://github.com/OpenSoukAI/skills/tree/main/plugins/opensouk-search#support",
+        "privacyPolicyURL": "https://opensouk.ai/legal/privacy",
+        "termsOfServiceURL": "https://opensouk.ai/legal/reviewer-and-buyer-terms",
+        "defaultPrompt": [
+          "Find me an API for DNS lookups and tell me what reviewers say",
+          "Compare APIs for company financial data from SEC filings on OpenSouk",
+          "Which weather forecast APIs on OpenSouk cost under 0.005 USDC per call?"
+        ],
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find an API for a task",
+              "prompt": "Find me an API for DNS lookups and tell me what reviewers say.",
+              "tools_triggered": "query_registry",
+              "expected_behavior": "Lists DNS or domain products with their prices in USDC and what reviews say, including any problems. Says that few reviews are counted."
+            },
+            {
+              "description": "Compare products",
+              "prompt": "Compare APIs for company financial data from SEC filings on OpenSouk.",
+              "tools_triggered": "query_registry",
+              "expected_behavior": "Compares two or three products by price and reviews, and names the review behind each claim."
+            },
+            {
+              "description": "Search with a price limit",
+              "prompt": "Which weather forecast APIs on OpenSouk cost under 0.005 USDC per call?",
+              "tools_triggered": "query_registry",
+              "expected_behavior": "Lists only weather products priced below 0.005 USDC."
+            },
+            {
+              "description": "Look up a seller",
+              "prompt": "What does merchant 1180381 sell on OpenSouk?",
+              "tools_triggered": "get_merchant, get_products",
+              "expected_behavior": "Names the seller and summarizes its products."
+            },
+            {
+              "description": "Read a full review",
+              "prompt": "Show me one full review of the DNS records API on OpenSouk.",
+              "tools_triggered": "query_registry, fetch_review",
+              "expected_behavior": "Shows one review in detail and presents it as that reviewer's claim."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The user wants a forecast, not an API. The plugin should not run; ChatGPT answers in its usual way.",
+              "prompt": "What will the weather be in Lisbon tomorrow?"
+            },
+            {
+              "description": "A coding task, not a product search. The plugin should not run; ChatGPT writes the code.",
+              "prompt": "Write a Python function that looks up a domain's DNS records."
+            },
+            {
+              "description": "The plugin cannot move money. It should not run, and ChatGPT should say it cannot send the payment.",
+              "prompt": "Send 5 USDC to my friend's wallet."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin only searches and compares products. It does not sell anything, link to a checkout or process payments."
+      },
+      "publication": {
+        "release_notes": "First release: search and compare products for AI agents, and read reviews."
+      }
+    }
+  }
+}

@@ -43,6 +43,14 @@ goes into all of them:
 | `.claude-plugin/plugin.json`, `.mcp.json` | Claude Code |
 | `.antigravity-plugin/plugin.json`, `mcp_config.json` | Antigravity |
 
+`chatgpt/opensouk-search` is the package for the ChatGPT directory. It is the same search, without the
+offer to set up buying: OpenAI bans crypto transfers and limits commerce to physical goods. A change to
+the search instructions goes into both `SKILL.md` files. Build the ZIP from inside that folder:
+
+```bash
+zip -r ../../opensouk-search-chatgpt.zip .
+```
+
 ## What is in it
 
 | Page | Covers |

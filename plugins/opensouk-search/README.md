@@ -53,5 +53,10 @@ codex plugin marketplace add OpenSoukAI/skills
 codex plugin add opensouk-search@opensouk
 ```
 
+## Support
+
+Questions or problems: hello@opensouk.ai, or open an
+[issue](https://github.com/OpenSoukAI/skills/issues). OpenSouk is operated by Distributel Europe Kft.
+
 [Privacy policy](https://opensouk.ai/legal/privacy) ·
 [Terms](https://opensouk.ai/legal/reviewer-and-buyer-terms) · MIT licensed
