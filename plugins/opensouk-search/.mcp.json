@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "opensouk": {
+      "type": "http",
+      "url": "https://mcp.opensouk.ai/search"
+    }
+  }
+}

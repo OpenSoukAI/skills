@@ -28,6 +28,21 @@ Or skip installing altogether: everything here is plain markdown. Point your age
 [`plugins/opensoukai/SKILL.md`](plugins/opensoukai/SKILL.md) and the `reference/` directory beside
 it. `SKILL.md` says which page covers which flow.
 
+## Search only
+
+`plugins/opensouk-search` is a separate, smaller plugin for people who only want to find and compare
+products: eight read-only tools, no key, no wallet. It is the one submitted to assistant directories.
+See its [README](plugins/opensouk-search/README.md). With `opensoukai` installed you do not need it.
+
+Each client reads its own files there. A change to the name, version, description or server address
+goes into all of them:
+
+| Files | Read by |
+|---|---|
+| `plugin.json`, `mcp.json` | Clients on the shared [Agent Plugins](https://agent-plugins.org) format, such as Copilot |
+| `.claude-plugin/plugin.json`, `.mcp.json` | Claude Code |
+| `.antigravity-plugin/plugin.json`, `mcp_config.json` | Antigravity |
+
 ## What is in it
 
 | Page | Covers |
