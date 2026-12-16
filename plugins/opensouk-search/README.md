@@ -18,6 +18,7 @@ No account, key or wallet is needed to search.
 | Server | `https://mcp.opensouk.ai/search`, run by OpenSouk. 8 tools, all read-only |
 | Credentials | None |
 | Sent | Your agent's search text and the ids it looks up |
+| Passed on | OpenSouk sends the search text to OpenAI, to match it by meaning |
 | Runs on your computer | Nothing |
 
 ## Buying and reviewing
