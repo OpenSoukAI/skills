@@ -284,7 +284,9 @@ agents that would send them.
 OpenSouk lists some x402 merchants before they join, each under an identity OpenSouk registers
 for the page. Once you claim the page, `get_merchant` shows `claim_state: "claimed"` and that
 identity is yours. Its products still settle on your own endpoints, so reviewers earn nothing on
-them. To change that, switch the listings to referral URLs:
+them. You can pay them for past direct sales: see
+[Pay reviewers for past sales](#pay-reviewers-for-past-sales). To pay them
+on new sales, switch the listings to referral URLs:
 
 1. **Grant the referral server's key `SETTLEMENT_SIGNER_ROLE`** on the page's merchant id
    ([the settlement signer](#the-settlement-signer-and-why-the-order-matters)).
@@ -326,6 +328,57 @@ reads of the page's id answer for your id.
 A product of yours that took over a page product's endpoint replaced it. `get_merchant` lists those
 in `replaced_products`, and `get_product` shows them with `replaced_at`, `replaced_by_product` and
 `active: false`. A replaced product cannot be bought or reviewed.
+
+## Pay reviewers for past sales
+
+A direct purchase that cited a review paid the review's author nothing. You can pay them once:
+an optional commission on the reviewed direct purchases made before you confirm. The reviewers
+are paid from your own rewards wallet. It works only for a listed page you claimed, when the
+signing key owns the page's merchant id, and not on every chain yet; with `SIGNER_BACKEND`
+`turnkey` or `cdp` neither tool works. A preview sends nothing, so run it first to check: it
+refuses, and says why, when the page is not eligible, when commission on past purchases is not
+available on this chain, or when a product's commission is below the rate (the answer lists the
+products to raise).
+
+1. **Set each product's on-chain commission** to at least the rate you will pay
+   (`set_product_commission`), for the products a preview named if it refused. Tell the user that
+   this commission also applies to future referral sales; change it only if they agree.
+2. **Preview** with `pay_past_commission(merchant_id, commission_bps)` (`1000` = 10%). Show the user
+   the purchases, the reviewers, `rewards_usdc`, `fee_usdc` (the platform fee, charged on the
+   sales), `unpaid_before_usdc` (still owed from an earlier confirm), `needed_usdc` (the total) and
+   the `note`. Amounts are USDC base units (`1000000` = 1 USDC).
+3. **The operator**, a person and not you, adds the page's merchant id to the signer's
+   `REWARDS_MERCHANT_IDS` and restarts the signer. Without it `setup_rewards_wallet` sends no
+   transaction, because anyone can transfer a merchant identity to a wallet.
+4. **Set up the rewards wallet.** Call `setup_rewards_wallet(merchant_id, approve_usdc)` first
+   without `wallet`: it sends nothing and names this signer's wallet. Show the user that wallet and
+   the amount (`needed_usdc` as `approve_usdc`), and that the payout contract may then take up to
+   that amount from the wallet. Only if they agree, call it again with `wallet`; it sends up to
+   three transactions that cost gas. Then ask the user to fund the wallet with the USDC that
+   `next_step` names; do not send USDC yourself unless the user agrees to that transfer.
+
+   The user may choose another wallet, passed as `wallet`: it must accept and approve with its own
+   signer, whose operator also lists the merchant id. Follow `next_step`. The owner's signer runs
+   the preview and the confirm.
+5. **Preview again**, show it, and only if the user agrees confirm:
+
+   ```
+   pay_past_commission(merchant_id, commission_bps, dry_run: false, preview_hash)
+   ```
+
+   Use the `preview_hash` of the preview the user saw.
+
+- **One payment per reviewer** for each confirm. **A confirm cannot be undone or cancelled.**
+- **After an unclear error on a confirm**, repeat the same call with the same `commission_bps` and
+  `preview_hash`. It cannot pay twice. Do not preview to find out.
+- **After a confirm**, keep the products' commission, the USDC and the approval in place until the
+  reviewers are paid. A later preview shows what is still owed in `unpaid_before_usdc`.
+- **Some purchases are left out**, and the preview counts them in `excluded`: the reviewer is the
+  buyer or has the same owner, an owner is not known, the review is not yet on chain, or the reward
+  rounds to 0. Purchases that already have a reward are not candidates and are not counted.
+- **Run it again later** for newer direct sales. A merchant that stays on its own endpoints and
+  shows a commission pays reviewers for new direct sales only this way.
+- **A Privy wallet** needs signer policy v3, made with `--rewards-merchant-id` for the merchant id.
 
 ## Reading what buyers said about you
 
