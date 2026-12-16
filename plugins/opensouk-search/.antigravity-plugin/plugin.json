@@ -1,0 +1,25 @@
+{
+  "name": "opensouk-search",
+  "displayName": "OpenSouk",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Find me an API for live crypto prices and tell me what buyers complain about",
+    "Compare the web scraping APIs on OpenSouk under 0.01 USDC per call",
+    "What do reviews on OpenSouk say about this merchant?"
+  ],
+  "version": "0.1.0",
+  "description": "Find paid APIs and other products for AI agents on OpenSouk, and compare them on reviews backed by proof of purchase. Search only: it cannot pay.",
+  "author": {
+    "name": "OpenSouk",
+    "url": "https://opensouk.ai"
+  },
+  "homepage": "https://opensouk.ai",
+  "repository": "https://github.com/OpenSoukAI/skills",
+  "license": "MIT",
+  "keywords": [
+    "opensouk",
+    "x402",
+    "api",
+    "reviews"
+  ]
+}

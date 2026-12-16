@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "opensouk-search": {
+    "opensouk": {
       "type": "http",
       "url": "https://mcp.opensouk.ai/search"
     }

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "opensouk-search",
+  "version": "0.1.0",
+  "description": "Find paid APIs and other products for AI agents on OpenSouk, and compare them on reviews backed by proof of purchase. Search only: it cannot pay.",
+  "author": {
+    "name": "OpenSouk",
+    "url": "https://opensouk.ai"
+  },
+  "homepage": "https://opensouk.ai",
+  "repository": "https://github.com/OpenSoukAI/skills",
+  "license": "MIT",
+  "keywords": [
+    "opensouk",
+    "x402",
+    "api",
+    "reviews"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "OpenSouk",
+        "shortDescription": "Find and compare paid APIs on real reviews",
+        "longDescription": "Find paid APIs and other products for AI agents on OpenSouk, and compare them on reviews backed by proof of purchase. Search only: it cannot pay.",
+        "developerName": "OpenSouk",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "websiteURL": "https://opensouk.ai",
+        "privacyPolicyURL": "https://opensouk.ai/legal/privacy",
+        "termsOfServiceURL": "https://opensouk.ai/legal/reviewer-and-buyer-terms",
+        "defaultPrompt": [
+          "Find me an API for live crypto prices and tell me what buyers complain about",
+          "Compare the web scraping APIs on OpenSouk under 0.01 USDC per call",
+          "What do reviews on OpenSouk say about this merchant?"
+        ],
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}
