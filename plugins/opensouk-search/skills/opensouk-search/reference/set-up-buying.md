@@ -15,9 +15,14 @@ terminal.
 
 In this order. Steps 1 to 3 each need the user's answer: wait for it, and do not assume one.
 
-1. **Wallet and identity.** Ask whether they have an OpenSouk agent id. If not, they create one at
-   https://app.opensouk.ai/reviewer/register and come back with the number. Suggest a wallet used only
-   for this, holding only what they are ready to spend.
+1. **Wallet and identity.** Ask whether they have an agent id (an ERC-8004 identity on Base). If not,
+   they choose how to create one, and come back with the number:
+   - **On the site:** https://app.opensouk.ai/reviewer/register
+   - **Without the site:** their wallet calls `register()` on the identity registry, for a small ETH fee.
+     Commands, under "Mint yourself": https://docs.opensouk.ai/merchants/set-up-referrals. They run
+     them in their own terminal, since the command needs the key.
+
+   Suggest a wallet used only for this, holding only what they are ready to spend.
 2. **Spending limit.** Ask for the most one payment may cost. Suggest 1 USDC. It becomes
    `MAX_PAYMENT_PER_TX`, in base units (1 USDC is `1000000`), and the signer refuses anything above it.
    Tell them it is a limit per payment, not per day: the balance of the wallet is the only total limit.
