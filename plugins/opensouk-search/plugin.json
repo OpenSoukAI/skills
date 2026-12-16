@@ -13,8 +13,10 @@
   "keywords": [
     "opensouk",
     "x402",
-    "api",
-    "reviews"
+    "paid api",
+    "compare apis",
+    "api marketplace",
+    "api reviews"
   ],
   "extensions": {
     "com.openai": {
