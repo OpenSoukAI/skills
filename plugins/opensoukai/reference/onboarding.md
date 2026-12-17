@@ -26,6 +26,7 @@ Check what exists, then go to the first row that fits. Do this again after a res
 Needs Node.js 18 or later. Skip every step that is already done. If this client cannot run MCP servers, stop here and use [native-integration.md](native-integration.md).
 
 1. **Wallet.** If the client's MCP config already has an `opensouk-signer` entry, even one that does not start, use its wallet and skip this step. Otherwise:
+   - **The user named a key provider, such as Turnkey:** the provider holds the key, so never run `init`. Follow the link they gave, or [Set up a key provider](https://docs.opensouk.ai/reference/mcp/signer/#set-up-a-key-provider), and tell them which steps need their account. Their wallet does not control their agent ID until you do "Finish the setup" on that page, after the restart.
    - **The user named an agent ID or a wallet to use:** check for a stored wallet without reading it: `ls ~/.config/opensouk/signer.env` (or the path in `SIGNER_ENV_FILE`), and on a Mac also `security find-generic-password -s opensouk-signer -a AGENT_PRIVATE_KEY`, never with `-w` or `-g`. If none is stored, say this and wait. On a Mac, add `--keychain` to the command. Tell a merchant that the key also controls their payouts. If they refuse, run the command below.
      > To use your [agent ID / wallet], run this in your own terminal: `npx -y @opensouk/signer@0.1.10 init`. It asks for that wallet's key. Enter it only there, never in this chat, and tell me when it's done.
    - **Anyone else, or a wallet is stored:** run this.
@@ -63,13 +64,13 @@ Needs Node.js 18 or later. Skip every step that is already done. If this client 
            "MAX_PAYMENT_PER_TX": "1000000", "MAX_PAYMENT_PER_DAY": "5000000" } } } }
    ```
    The limits are in millionths of a USDC: 1 USDC per payment, 5 USDC in any 24 hours. For Windows and clients that only run local servers, see [mcp-setup.md](mcp-setup.md#installing-the-servers).
-3. **Skill.** Skip this in Claude Code 2.1.331 or later, which gets the skill from `opensouk-agent`. Otherwise run `npx skills@1.7.2 add https://github.com/OpenSoukAI/skills/tree/v0.1.10 -s opensoukai -y`.
+3. **Skill.** Skip this in Claude Code 2.1.331 or later, which gets the skill from `opensouk-agent`. Otherwise run `npx skills@1.7.2 add https://github.com/OpenSoukAI/skills/tree/v0.1.11 -y`.
 4. **Restart.**
    > I created a wallet for OpenSouk: `[address]`. Its key is stored in [location] on this computer. That is the only copy, so please back it up yourself: I won't open it. Keep only small amounts in this wallet.
    >
    > Now restart this session once so the new tools load, then say "continue the OpenSouk setup".
 
-   If the wallet already existed, the first paragraph is "I'll use the wallet you already have: `[address]`." Leave out the address if you don't know it. End with "and add your agent ID if you have one." If they gave an ID, the words to say are "continue the OpenSouk setup, my agent ID is [ID]".
+   If the wallet already existed, the first paragraph is "I'll use the wallet you already have: `[address]`." Leave out the address if you don't know it. End with "and add your agent ID if you have one." If they gave an ID, the words to say are "continue the OpenSouk setup, my agent ID is [ID]". Add anything else they asked for that waits for the restart, such as "I sign with Turnkey" or "set my default cashback rate to 10%": a new session does not know it.
 
 **Tools still missing after the restart:** in Codex, the first cause is that the project is not trusted. Ask the user to trust the project and restart. If the client shows a signer error, tell the user and stop there. Never start the signer by hand, and do not create another wallet.
 
@@ -117,6 +118,8 @@ Write the block as soon as they agree to it, with an ID they gave as `[ID], not 
 | Does not want the lines in the project | Keep their choices in your own memory, if this client has one. Otherwise ask for them again after a restart |
 
 ### The agent ID belongs to another wallet
+**The user signs with a key provider:** do not send this message, and never run `init`: the signer refuses to start with both. Bind their wallet to the ID as [Finish the setup](https://docs.opensouk.ai/reference/mcp/signer/#finish-the-setup) says.
+
 Send this one message, filled in from the table, and wait. `[address]`: see step 4. If you don't know the role yet, use the merchant row if `get_merchant` knows the ID, else the buyer row. If the key is in the Keychain or the signer entry is the user's own, change choice 1 as [mcp-setup.md](mcp-setup.md#an-agent-id-that-another-wallet-owns) says. If the block has a `To claim` note, only the current wallet can claim that purchase: add "I can then no longer claim or review my last purchase." to choice 1.
 > Agent ID [ID] belongs to another wallet. Which do you prefer?
 > 1. **Import that wallet,** [reason]. This replaces my wallet `[address]`. If you sent funds to it, move them out first. Run this in your own terminal: `npx -y @opensouk/signer@0.1.10 init --force`. It asks for the wallet's key and your agent ID. Enter the key only there, never in this chat. Then restart and say "continue the OpenSouk setup, my agent ID is [ID]".
