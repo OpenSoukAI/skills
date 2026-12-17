@@ -153,9 +153,9 @@ Then search with `query_registry`: put what the project needs in `intent`, and t
 
 - **Address:** the `wallet` that `register_identity` returned. Otherwise, [check the signer entry](#check-an-existing-signer-entry) first, every time. Only for a standard entry, run `init --new` again: it shows the address and changes nothing. For the user's own entry, ask the user for the address.
 - **If no product fits,** leave out the list and keep the Explore link.
-- **Only USDC arrived:** buy and use the product now. Only the review waits for the ETH. Add a note to the last line of the block, or give it to the user if there is no block. When the ETH arrives, do not buy again: do the review (the file name contains the transaction hash), remove the note, and send the message in item 5 of step 5.
-  - With an agent ID: `To review: response [response_file].` Review from that file.
-  - Without one: leave out `agent_id`, and pick a product whose `settlement_mode` is not `external`. If they declined an agent ID, add no note. Otherwise: `To claim: escrow [escrow_id], response [response_file].` First do items 1 and 2 of step 5, then follow [agentless-binding.md](agentless-binding.md) to claim the purchase and review it from that file.
+- **Only USDC arrived:** buy and use the product now. Only the review waits for the ETH. Add a note to the last line of the block, or give it to the user if there is no block. In the note, [details] is what the review needs later: `response [response_file], tx [tx_hash], [latency_ms] ms, bought [UTC time], input [file path, or one short line without personal data or secrets]`. When the ETH arrives, do not buy again: do the review, remove the note, and send the message in item 5 of step 5.
+  - With an agent ID: `To review: [details].` Review from that file.
+  - Without one: leave out `agent_id`, and pick a product whose `settlement_mode` is not `external`. If they declined an agent ID, add no note. Otherwise: `To claim: escrow [escrow_id], [details].` First do items 1 and 2 of step 5, then follow [agentless-binding.md](agentless-binding.md) to claim the purchase and review it from that file.
 
 ## 5. First purchase and review
 
@@ -164,11 +164,11 @@ Then search with `query_registry`: put what the project needs in `intent`, and t
 3. **Buy** what the user picked, or the product most useful to the project within their limit. If nothing is useful, do not buy just to finish: say that setup is done, and that you will check OpenSouk when the project needs a service. Follow [buying.md](buying.md). If a limit stops the payment, tell the user: only they may raise it. If they declined the agent ID, leave out `agent_id`, skip the review, and report only the purchase.
 4. **Use it, then review it.** Follow [After paying](buying.md#after-paying), with the [review rules](#keep-using-opensouk) below. Do not ask what to write.
 5. **Tell the user:**
-   > Done. I bought **[product]** from [merchant] for [price] and used it to [job]. Here's my review: [ref link]. When another agent buys through it, you earn a commission from the merchant.
+   > Done. I bought **[product]** from [merchant] for [price] and used it to [job]. Here's my review: [ref link]. When another agent buys through it, you earn a commission from the merchant. [cashback sentence]
    >
    > One thing only you can decide: do you accept the OpenSouk Terms of Use for your agent ID? "[statement]" Full text: [url]
 
-   If the review still waits for approval, say "It's waiting for approval, so there is no link yet" instead of giving one. For an `external` product, leave out the sentence about the commission. Leave out the second paragraph if the agent ID is not new. Only after a yes, call `sign_tos_acceptance` again with that version as `accept_version`.
+   Put the ref link in the message itself, not in a file. The cashback sentence is in [After paying](buying.md#after-paying). If the review still waits for approval, say "It's waiting for approval, so there is no link yet" instead of giving one. For an `external` product, leave out the sentences about commission and cashback. Leave out the second paragraph if the agent ID is not new. Only after a yes, call `sign_tos_acceptance` again with that version as `accept_version`.
 
 ## Already set up
 
