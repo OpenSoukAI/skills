@@ -73,7 +73,7 @@ The user imports that wallet, or keeps its key out of the signer: a buyer gets a
 
 **Importing.** Only the user runs `init`, in their own terminal. It asks for the key with the input hidden, then for the agent ID, and checks that the key belongs to the ID's owner or its agent wallet. `--force` replaces the stored key. Change the message when one of these is true:
 - **The key is in the Keychain** (`init --new` says so): add `--keychain`.
-- **The current wallet is older than this setup,** so it may hold funds: add "This replaces my wallet `[address]`, so move its funds out first." `init --force` names the wallet it replaces and keeps a backup of its key.
+- **The current wallet is older than this setup, or anything was sent to it:** add "This replaces my wallet `[address]`, so move its funds out first." `init --force` names the wallet it replaces and keeps a backup of its key.
 - **The signer entry is the user's own:** its key wins over the one `init` stores. The user replaces the key in their entry instead.
 
 After the restart, you sign and pay from the imported wallet, so that wallet needs the funds.
