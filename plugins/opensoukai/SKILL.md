@@ -11,7 +11,7 @@ Take the first item that fits. The user's agent ID and choices are in the `## Op
 
 1. **This client cannot run MCP servers at all:** use [native-integration.md](reference/native-integration.md). Do not run `init --new`.
 2. **A server is missing, or the user wants to set up OpenSouk or start selling:** follow [onboarding.md](reference/onboarding.md#where-to-start). Wanting to sell answers its first question. If they only want to find a service, `query_registry` is enough: search first.
-3. **Both servers work and the user asked for a specific task:** do the task first. If it needs an agent ID and there is no block, ask for the ID. Without a block, also ask before you pay for anything they did not ask you to buy. Afterwards, if there is no block, offer it once: see [Already set up](reference/onboarding.md#already-set-up).
+3. **Both servers work and the user asked for a specific task:** do the task first. Without a block, ask for their agent ID, if they have one, before you buy, review or check earnings, and ask before you pay for anything they did not ask you to buy. Afterwards, handle a `To review` or `To claim` note ([how](reference/onboarding.md#where-to-start)), or offer the block once if there is none ([how](reference/onboarding.md#already-set-up)).
 4. **Both servers work and there is no specific task:** follow [onboarding.md](reference/onboarding.md#where-to-start).
 
 ## Overview

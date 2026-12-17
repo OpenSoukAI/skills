@@ -69,25 +69,22 @@ Keys are parsed and validated once at boot — a bad key fails the signer at sta
 
 ### An agent ID that another wallet owns
 
-The owner wallet's key controls the ID, its roles and its payouts, so keep it out of the signer. Offer the user what fits, in this order.
+The user imports that wallet, or keeps its key out of the signer: a buyer gets a new ID, a merchant gives the signer's wallet two roles. The messages are in [onboarding.md](onboarding.md#the-agent-id-belongs-to-another-wallet).
 
-**1. Merchant: the owner gives the signer's wallet two roles.** At https://app.opensouk.ai/merchant/register, the user connects the owner wallet, imports the ID, activates the merchant and accepts the Merchant Terms. Under **Wallets** they add the signer's wallet (its address: see [onboarding.md, step 4](onboarding.md#4-fund-once)) as **Product Editor** and **Commission Editor**. That wallet also needs a little ETH for network fees. You can then list, change, reprice and delist products, read the sales with `get_merchant_stats`, and reply to reviews. Activation, the Terms, the profile and the roles stay with the owner.
+**Importing.** Only the user runs `init`, in their own terminal. It asks for the key with the input hidden, then for the agent ID, and checks that the key belongs to the ID's owner or its agent wallet. `--force` replaces the stored key. Change the message when one of these is true:
+- **The key is in the Keychain** (`init --new` says so): add `--keychain`.
+- **The current wallet is older than this setup,** so it may hold funds: add "This replaces my wallet `[address]`, so move its funds out first." `init --force` names the wallet it replaces and keeps a backup of its key.
+- **The signer entry is the user's own:** its key wins over the one `init` stores. The user replaces the key in their entry instead.
 
-**2. Buyer or reviewer: the signer's wallet acts for the ID.** First tell the user: the signer's wallet will then receive the ID's payouts, and it replaces a payout wallet that is already set.
-1. The user adds `AGENT_KEYS=<agent ID>:<the key of the signer's wallet>` to `signer.env` or the Keychain themselves, and restarts the client. This is needed because `sign_agent_wallet_set` refuses the fallback key `AGENT_PRIVATE_KEY`, and that is where `init` and `init --new` put it. For a KMS, Turnkey, Privy or CDP wallet, they list the ID in `AGENT_WALLETS` instead.
+After the restart, you sign and pay from the imported wallet, so that wallet needs the funds.
+
+**Merchant roles.** Product Editor and Commission Editor let you list, change, reprice and delist products, use `get_merchant_stats` and reply to reviews. Activation, the Terms, the profile and the roles stay with the owner.
+
+**Only if the user asks for it: let the signer's wallet act for the ID, to buy and review.** First tell them that the signer's wallet will then receive the ID's payouts, and replaces a payout wallet that is already set.
+1. The user adds `AGENT_KEYS=<agent ID>:<the key of the signer's wallet>` to `signer.env` or the Keychain themselves, and restarts. `sign_agent_wallet_set` refuses the fallback key `AGENT_PRIVATE_KEY`, where `init` puts it. For a KMS, Turnkey, Privy or CDP wallet, they list the ID in `AGENT_WALLETS` instead.
 2. Call `sign_agent_wallet_set` with the `agent_id`. Give the user the result: the signature works for about 5 minutes.
 3. In that time, the user sends `setAgentWallet(agent_id, new_wallet, deadline, signature)` from the owner wallet to the `identity_registry` address, for example on basescan.org. If it is too late, do step 2 again.
-4. Call `register_identity` with the `agent_id` to check that it worked.
-
-Accepting the Terms of Use still needs the owner wallet.
-
-**3. The user has not used that ID for anything yet:** they can have a new one instead. After their yes, call `register_identity` without `agent_id`.
-
-**4. Last choice: the owner's key in the signer.** The risk: any program or agent on this computer that reads the key can take over the ID, its roles and its payouts. The user does this themselves, in their own terminal:
-- Nothing was ever sent to the signer's wallet, and `init` or `init --new` stored its key: they run `npx -y @opensouk/signer@0.1.10 init --force`, with `--keychain` if the key is in the Keychain.
-- Otherwise: they add `AGENT_KEYS=<agent ID>:<the owner wallet's key>` to `signer.env` or the Keychain.
-
-Then they restart the client. You sign and pay for that ID from the owner wallet, so that wallet needs the funds.
+4. Call `register_identity` with the `agent_id` to check that it worked. Accepting the Terms of Use still needs the owner wallet.
 
 ## Other environment
 
