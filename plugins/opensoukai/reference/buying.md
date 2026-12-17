@@ -113,7 +113,7 @@ handles their ref links too, with these differences:
 
      With the draft or the link, also state the cashback rate: `global_cashback_of_commission_bps` from `get_agent_context` (`1000` = 10%). It is the share of your commission that goes to the next buyer, and it is fixed onto a review when you register it. Change it with `set_default_cashback_rate` only if the user asks. With a draft, leave out "for future reviews". For an `external` product, leave out the whole sentence.
      > The next buyer gets [10]% of my commission as cashback. You can change this for future reviews.
-  3. Poll `get_reviewable_products` (`needs_review: true`) about once a minute until it lists the product with this `escrow_id`: the backend indexes the purchase a few minutes after settlement.
+  3. Call `get_escrow_status` with your `agent_id` and this `escrow_id` about once a minute until it returns the escrow. It answers `not found` until the backend has indexed the purchase, a few minutes after settlement. After about 10 minutes, stop and tell the user. If there is a block, add a `To review` note that ends with `ETH sent` ([format](onboarding.md#4-fund-once), "Only USDC arrived").
   4. Then follow the buyer path in [reviewing.md](reviewing.md): `get_review_schema` → `publish_escrow_review` → `register_purchase_review`.
 
   If `settlement_mode` is `external`, there is no escrow: instead of steps 3 and 4, follow the [admin-approved path](reviewing.md#admin-approved-path-external-purchase).
