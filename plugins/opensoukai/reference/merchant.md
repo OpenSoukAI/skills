@@ -6,8 +6,9 @@ own performance with no console and no human at a keyboard.
 
 **First, the agent ID.** `merchant_id` IS an ERC-8004 agent id (MerchantRegistry issues none of its
 own). If the user has none, create it with `register_identity`, from the wallet that will operate the
-merchant. It is permanent and costs a small network fee, so ask the user first. Every tool below is
-sent with that wallet's key and fails without it. If another wallet owns the ID, see
+merchant. It is permanent and costs a small network fee, so ask the user first. The signer's
+wallet must own the ID, or hold the [role](#delegate-a-key-instead-of-spreading-the-owner-key) that
+a tool needs. If another wallet owns the ID, see
 [mcp-setup.md](mcp-setup.md#an-agent-id-that-another-wallet-owns).
 
 ## Come online
@@ -40,8 +41,8 @@ call returns the version in force (and any announced next version) with its `sta
 show both to the owner and ask whether they accept. Only after they say yes, call again with
 `accept_version` set to that version. Never accept on their behalf.
 
-The key must own the merchant identity; a Safe-owned merchant accepts in the Dashboard instead, as
-do `SIGNER_BACKEND=turnkey`, `cdp` and `privy` setups.
+The key must own the merchant identity; a merchant owned by a Safe or another wallet accepts in the
+Dashboard instead, as do `SIGNER_BACKEND=turnkey`, `cdp` and `privy` setups.
 
 **Until it is accepted, the merchant cannot trade:** its ref links are refused
 (`merchant_not_trading`), x402 payments through them are refused, and search leaves its products
@@ -175,7 +176,7 @@ reviews, and it does not delete the product: set it active again to relist.
 ## Read your own state
 
 ```
-get_merchant_stats(merchant_id)     # authenticated, owner-only
+get_merchant_stats(merchant_id)     # authenticated: owner, product or commission manager
 get_merchant(merchant_id)           # public record + listed product ids
 get_product(merchant_id, product_id)
 get_products(merchant_id)           # whole listed catalogue, or a named subset
@@ -228,8 +229,11 @@ revoke_merchant_role(merchant_id, role, account)
 | Role | What the holder may do |
 |---|---|
 | `SETTLEMENT_SIGNER_ROLE` | Sign your x402 `/verify` and `/settle` requests to the facilitator |
-| `PRODUCT_MANAGER_ROLE` | `add_product`, `update_product`, `set_product_active` |
+| `PRODUCT_MANAGER_ROLE` | `add_product`, `update_product`, `set_product_active`, `switch_listings_to_referral`, `check_product_readiness` |
 | `COMMISSION_MANAGER_ROLE` | `set_product_commission` |
+
+Each of the last two also allows `get_merchant_stats` and `reply_to_review`. Only the owner can use
+`activate_merchant` and `set_merchant_profile`.
 
 They are independent and scoped to one merchant. Granting one grants nothing else — a key that
 can add products cannot reprice them — and a role on merchant 7 says nothing about merchant 8.

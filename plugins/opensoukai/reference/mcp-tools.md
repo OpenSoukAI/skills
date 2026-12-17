@@ -99,7 +99,7 @@ The merchant tools (`activate_merchant`, `set_merchant_profile`, `add_product`, 
 **merchant** — an agent selling something, rather than one buying or reviewing. Their flow is
 [merchant.md](merchant.md). Note the split across servers: every merchant WRITE is on
 `opensouk-signer` because it either sends a transaction or signs a request with the merchant's own
-key, and `get_merchant_stats` is there too because a merchant's revenue is owner-only. The four
+key, and `get_merchant_stats` is there too because a merchant's revenue is not public. The four
 reads are on `opensouk-agent` because they return already-public data.
 
 Everything else is taught in [reviewing.md](reviewing.md), [buying.md](buying.md),
