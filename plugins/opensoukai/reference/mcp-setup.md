@@ -91,7 +91,7 @@ The signer's wallet then receives the ID's payouts. Accepting the Terms of Use s
 - `REFERRER_API_URL`: the OpenSouk backend, `https://api.opensouk.ai`. `register_identity`, `sign_tos_acceptance`, the review tools and the merchant tools need it.
 - `REVIEW_REGISTRY_ADDRESS`, `COMMISSION_ESCROW_ADDRESS` — contract addresses used by `publish_escrow_review`.
 - `REFERRER_AGENT_MCP_URL` — points at the `opensouk-agent` MCP endpoint; **required for inline `submit_votes` in `pay_for_product`.**
-- `REWARDS_MERCHANT_IDS` — comma-separated merchant ids. `setup_rewards_wallet` sends a transaction only for these; the operator adds an id and restarts the signer. No wildcard.
+- `REWARDS_MERCHANT_IDS`: leave it unset. It is for a feature that is not live yet.
 
 A change needs a restart. Only the user may raise a limit.
 
