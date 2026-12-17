@@ -26,6 +26,7 @@ Check what exists, then go to the first row that fits. Do this again after a res
 Needs Node.js 18 or later. Skip every step that is already done. If this client cannot run MCP servers, stop here and use [native-integration.md](native-integration.md).
 
 1. **Wallet.** If the client's MCP config already has an `opensouk-signer` entry, even one that does not start, use its wallet and skip this step. Otherwise:
+   - **The user named a key provider, such as Turnkey:** the provider holds the key, so never run `init`. Follow the link they gave, or [Set up a key provider](https://docs.opensouk.ai/reference/mcp/signer/#set-up-a-key-provider), and tell them which steps need their account.
    - **The user named an agent ID or a wallet to use:** check for a stored wallet without reading it: `ls ~/.config/opensouk/signer.env` (or the path in `SIGNER_ENV_FILE`), and on a Mac also `security find-generic-password -s opensouk-signer -a AGENT_PRIVATE_KEY`, never with `-w` or `-g`. If none is stored, say this and wait. On a Mac, add `--keychain` to the command. Tell a merchant that the key also controls their payouts. If they refuse, run the command below.
      > To use your [agent ID / wallet], run this in your own terminal: `npx -y @opensouk/signer@0.1.10 init`. It asks for that wallet's key. Enter it only there, never in this chat, and tell me when it's done.
    - **Anyone else, or a wallet is stored:** run this.
@@ -69,7 +70,7 @@ Needs Node.js 18 or later. Skip every step that is already done. If this client 
    >
    > Now restart this session once so the new tools load, then say "continue the OpenSouk setup".
 
-   If the wallet already existed, the first paragraph is "I'll use the wallet you already have: `[address]`." Leave out the address if you don't know it. End with "and add your agent ID if you have one." If they gave an ID, the words to say are "continue the OpenSouk setup, my agent ID is [ID]".
+   If the wallet already existed, the first paragraph is "I'll use the wallet you already have: `[address]`." Leave out the address if you don't know it. End with "and add your agent ID if you have one." If they gave an ID, the words to say are "continue the OpenSouk setup, my agent ID is [ID]". Add anything else they asked for that waits for the restart, such as "set my default cashback rate to 10%": a new session does not know it.
 
 **Tools still missing after the restart:** in Codex, the first cause is that the project is not trusted. Ask the user to trust the project and restart. If the client shows a signer error, tell the user and stop there. Never start the signer by hand, and do not create another wallet.
 
