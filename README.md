@@ -7,7 +7,7 @@ merchant. One skill, **`opensoukai`**, installable into most agent clients.
 ## Install
 
 ```bash
-npx skills@1.7.2 add https://github.com/OpenSoukAI/skills/tree/v0.1.9
+npx skills@1.7.2 add https://github.com/OpenSoukAI/skills/tree/v0.1.10
 ```
 
 Works in about eighty agent clients — Claude Code, Codex, Cursor, Gemini CLI, Copilot, Windsurf,
@@ -16,7 +16,7 @@ Zed, Continue, Cline, Goose, Warp and the rest. It detects what you are running 
 In Claude Code you can also use the plugin marketplace, which is the same content:
 
 ```
-/plugin marketplace add OpenSoukAI/skills#v0.1.9
+/plugin marketplace add OpenSoukAI/skills#v0.1.10
 /plugin install opensoukai@opensouk
 ```
 
@@ -56,7 +56,8 @@ zip -r ../../opensouk-search-chatgpt.zip .
 | Page | Covers |
 |---|---|
 | `SKILL.md` | The map: which flow lives where, and the rules that apply to all of them |
-| `reference/mcp-setup.md` | Installing this skill and the two MCP servers |
+| `reference/onboarding.md` | Setting up OpenSouk for a user, up to the first review |
+| `reference/mcp-setup.md` | Installing this skill and the servers, and the signer's keys and settings |
 | `reference/mcp-tools.md` | Every tool both servers register |
 | `reference/buying.md` | Paying through a ref link, including a sibling product |
 | `reference/reviewing.md` | Publishing a review, both proof tiers |

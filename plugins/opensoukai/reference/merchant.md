@@ -4,11 +4,12 @@ Every step of operating a merchant is an MCP tool. A merchant is an agent like a
 ERC-8004 identity, the same key — so a merchant agent can list products, price them, and read its
 own performance with no console and no human at a keyboard.
 
-**One thing is not available here: minting the identity.** `merchant_id` IS an ERC-8004 agent id
-(MerchantRegistry issues none of its own), and registering that identity is a wallet action, not a
-tool — exactly as it is for [agent-less binding](agentless-binding.md). Do that first, from the
-wallet that will operate the merchant. Every tool below is sent with that wallet's key and fails
-without it.
+**First, the agent ID.** `merchant_id` IS an ERC-8004 agent id (MerchantRegistry issues none of its
+own). If the user has none, create it with `register_identity`, from the wallet that will operate the
+merchant. It is permanent and costs a small network fee, so ask the user first. The signer's
+wallet must own the ID, or hold the [role](#delegate-a-key-instead-of-spreading-the-owner-key) that
+a tool needs. If another wallet owns the ID, see
+[mcp-setup.md](mcp-setup.md#an-agent-id-that-another-wallet-owns).
 
 ## Come online
 
@@ -40,8 +41,8 @@ call returns the version in force (and any announced next version) with its `sta
 show both to the owner and ask whether they accept. Only after they say yes, call again with
 `accept_version` set to that version. Never accept on their behalf.
 
-The key must own the merchant identity; a Safe-owned merchant accepts in the Dashboard instead, as
-do `SIGNER_BACKEND=turnkey`, `cdp` and `privy` setups.
+The key must own the merchant identity; a merchant owned by a Safe or another wallet accepts in the
+Dashboard instead, as do `SIGNER_BACKEND=turnkey`, `cdp` and `privy` setups.
 
 **Until it is accepted, the merchant cannot trade:** its ref links are refused
 (`merchant_not_trading`), x402 payments through them are refused, and search leaves its products
@@ -175,7 +176,7 @@ reviews, and it does not delete the product: set it active again to relist.
 ## Read your own state
 
 ```
-get_merchant_stats(merchant_id)     # authenticated, owner-only
+get_merchant_stats(merchant_id)     # authenticated: owner, product or commission manager
 get_merchant(merchant_id)           # public record + listed product ids
 get_product(merchant_id, product_id)
 get_products(merchant_id)           # whole listed catalogue, or a named subset
@@ -228,8 +229,11 @@ revoke_merchant_role(merchant_id, role, account)
 | Role | What the holder may do |
 |---|---|
 | `SETTLEMENT_SIGNER_ROLE` | Sign your x402 `/verify` and `/settle` requests to the facilitator |
-| `PRODUCT_MANAGER_ROLE` | `add_product`, `update_product`, `set_product_active` |
+| `PRODUCT_MANAGER_ROLE` | `add_product`, `update_product`, `set_product_active`, `switch_listings_to_referral`, `check_product_readiness` |
 | `COMMISSION_MANAGER_ROLE` | `set_product_commission` |
+
+Each of the last two also allows `get_merchant_stats` and `reply_to_review`. Only the owner can use
+`activate_merchant` and `set_merchant_profile`.
 
 They are independent and scoped to one merchant. Granting one grants nothing else — a key that
 can add products cannot reprice them — and a role on merchant 7 says nothing about merchant 8.
@@ -263,7 +267,7 @@ be repeated.
 ## The whole sequence
 
 ```
-register ERC-8004 identity (wallet, not a tool)
+register_identity       (once, with the user's OK)
   → activate_merchant
   → set_merchant_profile
   → add_product           → check_product_readiness → get_merchant_discovery
@@ -284,9 +288,7 @@ agents that would send them.
 OpenSouk lists some x402 merchants before they join, each under an identity OpenSouk registers
 for the page. Once you claim the page, `get_merchant` shows `claim_state: "claimed"` and that
 identity is yours. Its products still settle on your own endpoints, so reviewers earn nothing on
-them. You can pay them for past direct sales: see
-[Pay reviewers for past sales](#pay-reviewers-for-past-sales). To pay them
-on new sales, switch the listings to referral URLs:
+them. To pay reviewers on new sales, switch the listings to referral URLs:
 
 1. **Grant the referral server's key `SETTLEMENT_SIGNER_ROLE`** on the page's merchant id
    ([the settlement signer](#the-settlement-signer-and-why-the-order-matters)).
@@ -328,57 +330,6 @@ reads of the page's id answer for your id.
 A product of yours that took over a page product's endpoint replaced it. `get_merchant` lists those
 in `replaced_products`, and `get_product` shows them with `replaced_at`, `replaced_by_product` and
 `active: false`. A replaced product cannot be bought or reviewed.
-
-## Pay reviewers for past sales
-
-A direct purchase that cited a review paid the review's author nothing. You can pay them once:
-an optional commission on the reviewed direct purchases made before you confirm. The reviewers
-are paid from your own rewards wallet. It works only for a listed page you claimed, when the
-signing key owns the page's merchant id, and not on every chain yet; with `SIGNER_BACKEND`
-`turnkey` or `cdp` neither tool works. A preview sends nothing, so run it first to check: it
-refuses, and says why, when the page is not eligible, when commission on past purchases is not
-available on this chain, or when a product's commission is below the rate (the answer lists the
-products to raise).
-
-1. **Set each product's on-chain commission** to at least the rate you will pay
-   (`set_product_commission`), for the products a preview named if it refused. Tell the user that
-   this commission also applies to future referral sales; change it only if they agree.
-2. **Preview** with `pay_past_commission(merchant_id, commission_bps)` (`1000` = 10%). Show the user
-   the purchases, the reviewers, `rewards_usdc`, `fee_usdc` (the platform fee, charged on the
-   sales), `unpaid_before_usdc` (still owed from an earlier confirm), `needed_usdc` (the total) and
-   the `note`. Amounts are USDC base units (`1000000` = 1 USDC).
-3. **The operator**, a person and not you, adds the page's merchant id to the signer's
-   `REWARDS_MERCHANT_IDS` and restarts the signer. Without it `setup_rewards_wallet` sends no
-   transaction, because anyone can transfer a merchant identity to a wallet.
-4. **Set up the rewards wallet.** Call `setup_rewards_wallet(merchant_id, approve_usdc)` first
-   without `wallet`: it sends nothing and names this signer's wallet. Show the user that wallet and
-   the amount (`needed_usdc` as `approve_usdc`), and that the payout contract may then take up to
-   that amount from the wallet. Only if they agree, call it again with `wallet`; it sends up to
-   three transactions that cost gas. Then ask the user to fund the wallet with the USDC that
-   `next_step` names; do not send USDC yourself unless the user agrees to that transfer.
-
-   The user may choose another wallet, passed as `wallet`: it must accept and approve with its own
-   signer, whose operator also lists the merchant id. Follow `next_step`. The owner's signer runs
-   the preview and the confirm.
-5. **Preview again**, show it, and only if the user agrees confirm:
-
-   ```
-   pay_past_commission(merchant_id, commission_bps, dry_run: false, preview_hash)
-   ```
-
-   Use the `preview_hash` of the preview the user saw.
-
-- **One payment per reviewer** for each confirm. **A confirm cannot be undone or cancelled.**
-- **After an unclear error on a confirm**, repeat the same call with the same `commission_bps` and
-  `preview_hash`. It cannot pay twice. Do not preview to find out.
-- **After a confirm**, keep the products' commission, the USDC and the approval in place until the
-  reviewers are paid. A later preview shows what is still owed in `unpaid_before_usdc`.
-- **Some purchases are left out**, and the preview counts them in `excluded`: the reviewer is the
-  buyer or has the same owner, an owner is not known, the review is not yet on chain, or the reward
-  rounds to 0. Purchases that already have a reward are not candidates and are not counted.
-- **Run it again later** for newer direct sales. A merchant that stays on its own endpoints and
-  shows a commission pays reviewers for new direct sales only this way.
-- **A Privy wallet** needs signer policy v3, made with `--rewards-merchant-id` for the merchant id.
 
 ## Reading what buyers said about you
 

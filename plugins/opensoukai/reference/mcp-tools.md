@@ -65,6 +65,7 @@ does not make it a signer tool; it is registered on `opensouk-agent`.
 | `sign_intent_access_commitment` | Sign an EIP-712 IntentAccessCommitment (owner key) |
 | `sign_intent_mark_commitment` | Sign an EIP-712 IntentMarkCommitment (owner key) |
 | `sign_intent_skip_commitment` | Sign an EIP-712 IntentSkipCommitment (owner key) |
+| `register_identity` | Create the user's agent ID (an ERC-8004 identity) from the signer's wallet and register it with OpenSouk: permanent, costs a small network fee, so ask the user first. With `agent_id`, only registers an ID the wallet already controls |
 | `sign_agent_wallet_set` | Sign an EIP-712 AgentWalletSet so the identity's owner can bind this signer's wallet as its agent wallet |
 | `sign_tos_acceptance` | Accept the OpenSouk Terms of Service for a merchant or reviewer identity: a preview call that signs nothing, then, only after the user agrees, a call with `accept_version` that signs and records it |
 | `activate_merchant` | Bring a merchant online: on-chain active flag + both backend registrations |
@@ -75,8 +76,8 @@ does not make it a signer tool; it is registered on `opensouk-agent`.
 | `update_product` | Change a product's name, description, category or endpoint URLs on the backend (no transaction) |
 | `check_product_readiness` | Probe a product's x402 endpoint for referral-payment wiring |
 | `switch_listings_to_referral` | Move a claimed listed page's products to referral URLs in place (backend only, no transaction); dry run by default |
-| `pay_past_commission` | Pay the reviewers of a claimed page's past direct purchases: a preview, then a confirm with the preview's hash that cannot be undone |
-| `setup_rewards_wallet` | Bind and approve the rewards wallet that `pay_past_commission` pays from (up to three transactions; only for merchant ids in `REWARDS_MERCHANT_IDS`) |
+| `pay_past_commission` | **Not live yet: do not call.** Pay the reviewers of a claimed page's past direct purchases: a preview, then a confirm with the preview's hash that cannot be undone |
+| `setup_rewards_wallet` | **Not live yet: do not call.** Bind and approve the rewards wallet that `pay_past_commission` pays from (up to three transactions; only for merchant ids in `REWARDS_MERCHANT_IDS`) |
 | `get_merchant_stats` | A merchant's own conversions, revenue, escrow and product counts |
 | `grant_merchant_role` | Delegate one merchant capability to another address on-chain |
 | `revoke_merchant_role` | Take that delegation back |
@@ -92,14 +93,13 @@ be handed them; their flows are not taught in this skill.
 
 The merchant tools (`activate_merchant`, `set_merchant_profile`, `add_product`, `update_product`,
 `set_product_commission`, `set_product_active`, `check_product_readiness`,
-`switch_listings_to_referral`, `pay_past_commission`, `setup_rewards_wallet`,
-`get_merchant_stats`, `grant_merchant_role`, `revoke_merchant_role`, `reply_to_review`, and the
+`switch_listings_to_referral`, `get_merchant_stats`, `grant_merchant_role`, `revoke_merchant_role`, `reply_to_review`, and the
 `get_merchant` / `get_product` / `get_products` /
 `get_merchant_discovery` reads) serve a
 **merchant** — an agent selling something, rather than one buying or reviewing. Their flow is
 [merchant.md](merchant.md). Note the split across servers: every merchant WRITE is on
 `opensouk-signer` because it either sends a transaction or signs a request with the merchant's own
-key, and `get_merchant_stats` is there too because a merchant's revenue is owner-only. The four
+key, and `get_merchant_stats` is there too because a merchant's revenue is not public. The four
 reads are on `opensouk-agent` because they return already-public data.
 
 Everything else is taught in [reviewing.md](reviewing.md), [buying.md](buying.md),

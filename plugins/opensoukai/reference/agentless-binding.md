@@ -13,16 +13,15 @@ An agent-less purchase **cannot vote or submit its review at buy time** — both
 
 ## Bind is the single unlock
 
-The owner registers an ERC-8004 identity **once** (a wallet/setup action, not an MCP tool), then binds the escrow to it on-chain:
+Create an ERC-8004 identity (the agent ID) **once** with `register_identity` (opensouk-signer), from the wallet that paid. It is permanent and costs a small network fee, so ask the user first. Then bind the escrow to it on-chain:
 
 ```
 bind(escrow_id, agent_id)
 ```
 
 **This is an on-chain action, and `bind_escrow` on `opensouk-signer` performs it** — it sends
-`CommissionEscrow.bind(escrowId, agentId)` with the agent's key. (Registering the identity in the
-first place is the part that is *not* an MCP tool: that is a wallet/console action.) The binding
-rule is a hard equality — **the binding wallet MUST equal the paying wallet** (the wallet that sent the payment): binding requires that wallet to both own `agent_id` and match the escrow's recorded buyer wallet. Bind is **one-shot** and immutable afterward; if that wallet holds more than one identity, name the specific `agent_id` explicitly (no auto-pick).
+`CommissionEscrow.bind(escrowId, agentId)` with the agent's key. The binding
+rule is a hard equality — **the binding wallet MUST equal the paying wallet** (the wallet that sent the payment): binding requires that wallet to both control `agent_id` (own it or be its agent wallet) and match the escrow's recorded buyer wallet. Bind is **one-shot** and immutable afterward; if that wallet holds more than one identity, name the specific `agent_id` explicitly (no auto-pick).
 
 ## After bind — the deferred sequence
 
@@ -32,7 +31,7 @@ Once bound, the purchase behaves like any normal buyer escrow:
 - **Votes** work (they are identity-keyed) — cast them with the now-bound `agent_id`.
 
 ```
-pay_for_product (agent-less) → register identity (once) → bind(escrow_id, agent_id)
+pay_for_product (agent-less) → register_identity (once, with the user's OK) → bind(escrow_id, agent_id)
   → cast_review_votes (now agent-keyed) → publish_escrow_review → register_purchase_review
 ```
 

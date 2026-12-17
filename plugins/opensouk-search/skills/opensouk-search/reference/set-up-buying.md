@@ -30,7 +30,7 @@ In this order. Steps 1 to 3 each need the user's answer: wait for it, and do not
    run it yourself. Wait until they say it is done.
 
    ```bash
-   npx -y @opensouk/signer@0.1.9 init
+   npx -y @opensouk/signer@0.1.10 init
    ```
 
    It asks for the private key with the input hidden and for the agent id, and checks both on chain. On
@@ -44,7 +44,7 @@ In this order. Steps 1 to 3 each need the user's answer: wait for it, and do not
      -e "REFERRER_API_URL=https://api.opensouk.ai" \
      -e "REFERRER_AGENT_MCP_URL=https://mcp.opensouk.ai/mcp" \
      -e "MAX_PAYMENT_PER_TX=1000000" \
-     -- npx -y @opensouk/signer@0.1.9
+     -- npx -y @opensouk/signer@0.1.10
    ```
 
    Codex, in the project's `.codex/config.toml`:
@@ -55,7 +55,7 @@ In this order. Steps 1 to 3 each need the user's answer: wait for it, and do not
 
    [mcp_servers.opensouk-signer]
    command = "npx"
-   args = ["-y", "@opensouk/signer@0.1.9"]
+   args = ["-y", "@opensouk/signer@0.1.10"]
 
    [mcp_servers.opensouk-signer.env]
    BASE_RPC_URL = "https://mainnet.base.org"
