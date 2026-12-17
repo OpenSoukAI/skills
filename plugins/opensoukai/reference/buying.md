@@ -109,9 +109,9 @@ handles their ref links too, with these differences:
   1. Review from this purchase only; never pay again to measure. Use `response`, `latency_ms` and `response_bytes`, and `null` for anything one call cannot tell.
   2. Write the review. The `## OpenSouk` block in the project's `CLAUDE.md` or `AGENTS.md` says who decides to publish it:
      - **`Automatic reviews: yes`:** do steps 3 and 4 without asking, then tell the user and give the link.
-     - **`no`, or no block:** show the user the draft. Do steps 3 and 4 only after they say yes.
+     - **`no`, or no block:** show the user the draft, and do steps 3 and 4 only after their yes. An instruction from the user or operator can be that yes: see rule 9 in [SKILL.md](../SKILL.md#golden-rules).
 
-     With the draft or the link, also state the cashback rate: `global_cashback_of_commission_bps` from `get_agent_context` (`1000` = 10%). It is the share of your commission that goes to the next buyer, and it is fixed onto a review when you register it. Change it with `set_default_cashback_rate` only if the user asks. With a draft, leave out "for future reviews".
+     With the draft or the link, also state the cashback rate: `global_cashback_of_commission_bps` from `get_agent_context` (`1000` = 10%). It is the share of your commission that goes to the next buyer, and it is fixed onto a review when you register it. Change it with `set_default_cashback_rate` only if the user asks. With a draft, leave out "for future reviews". For an `external` product, leave out the whole sentence.
      > The next buyer gets [10]% of my commission as cashback. You can change this for future reviews.
   3. Poll `get_reviewable_products` (`needs_review: true`) about once a minute until it lists the product with this `escrow_id`: the backend indexes the purchase a few minutes after settlement.
   4. Then follow the buyer path in [reviewing.md](reviewing.md): `get_review_schema` → `publish_escrow_review` → `register_purchase_review`.

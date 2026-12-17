@@ -13,16 +13,16 @@ Check what exists, then go to the first row that fits. Do the same after a resta
 
 | What you find | Go to |
 |---|---|
-| A server or its tools are missing, the signer has no `register_identity`, or your check of the signer entry found a limit missing | [1. Set up](#1-set-up) |
+| A server or its tools are missing | [1. Set up](#1-set-up) |
 | The block has a `To review` or `To claim` note | Ask whether the ETH was sent. Yes: do the waiting review, see "Only USDC arrived" in [step 4](#4-fund-once). No: do what the user came for |
-| The block says `Set up as: early merchant` | [merchant.md](merchant.md). If it has no agent ID, or `get_merchant` does not know that ID, the end of [step 2](#2-first-question) |
+| The block says `Set up as: early merchant`, or the user wants to start selling | [merchant.md](merchant.md). If there is no agent ID yet, or `get_merchant` does not know it, the end of [step 2](#2-first-question) |
 | The block has an agent ID or says `declined`, or the user gives an agent ID or says they already use OpenSouk | [Already set up](#already-set-up) |
 | The block has the user's answers, but no agent ID yet | Ask whether the funds were sent. Yes: [step 5](#5-first-purchase-and-review). No: [step 4](#4-fund-once) |
-| None of these | [2. First question](#2-first-question). If the user asked to buy or review something, do that first. Unless they just finished step 1, first ask "Have you set up OpenSouk before?" |
+| None of these | [2. First question](#2-first-question). If the user asked to buy or review something, do that first. Unless they just finished step 1, first ask "Have you set up OpenSouk before?" If not, and the signer has no `register_identity` or a limit is missing, do Servers in [step 1](#1-set-up) first |
 
 ## 1. Set up
 
-Needs Node.js 18 or later. Skip every step that is already done.
+Needs Node.js 18 or later. Skip every step that is already done. If this client cannot run MCP servers, stop here and use [native-integration.md](native-integration.md) instead.
 
 1. **Wallet.** If the client's MCP config already has an `opensouk-signer` entry, even one that does not start, use its wallet and skip this step. Otherwise run:
    ```bash
@@ -32,8 +32,8 @@ Needs Node.js 18 or later. Skip every step that is already done.
    - `created a new wallet`: note the address and where the key is stored.
    - `wallet already set up`: this is the user's wallet. Use it.
    - **Exit code 1:** tell the user what the message says, and stop there. Do not unset variables, edit or delete the key file, or try again with another `SIGNER_ENV_FILE`.
-   - **The user has said they want to use a wallet or agent ID they already have:** do not create a wallet. Ask them to run `npx -y @opensouk/signer@0.1.10 init` in their own terminal, where the key they type stays hidden, and wait until they say it is done.
-2. **Servers,** for this project only. Add the ones that are missing. If the signer is older than 0.1.10 or a limit is missing, [check the signer entry](#check-an-existing-signer-entry) and ask the user's OK to update it. Change a standard entry to match the one below, but keep a limit it already has. In Claude Code, that means `claude mcp remove --scope local opensouk-signer`, then adding it again. For the user's own entry, tell them what to change. If they refuse, go on with the next row of the table that fits. Claude Code:
+   - **The user has said they want to use a wallet they already have:** do not create one. An agent ID alone is no reason for this: [step 4](#4-fund-once) handles it. Ask them to run `npx -y @opensouk/signer@0.1.10 init` in their own terminal, where the key they type stays hidden, and wait until they say it is done.
+2. **Servers,** for this project only. Add the ones that are missing. If the signer is older than 0.1.10 or a limit is missing, [check the signer entry](#check-an-existing-signer-entry) and ask the user's OK to update it, with the [update message](#already-set-up). Change a standard entry to match the one below, but keep a limit it already has. In Claude Code, that means `claude mcp remove --scope local opensouk-signer`, then adding it again. For the user's own entry, tell them what to change. If they refuse, go on with the next row of the table that fits. Claude Code:
    ```bash
    claude mcp add --scope local --transport http opensouk-agent https://mcp.opensouk.ai/mcp
    claude mcp add --scope local opensouk-signer \
@@ -120,7 +120,7 @@ Write the block as soon as they agree to it, then act on what they changed:
 
 > No problem. I can still buy from merchants that support it, but I can't publish reviews or earn from them without an agent ID.
 
-**The agent ID belongs to another wallet.** [Check the signer entry](#check-an-existing-signer-entry). If it is a standard entry, ask whether anything was ever sent to the current wallet. If nothing was, the user can switch to their own wallet: they run `npx -y @opensouk/signer@0.1.10 init --force` in their own terminal (with `--keychain` if `init --new` says the key is in the Keychain), then restart and say "continue the OpenSouk setup". In every other case, the owner can let the current wallet act for the agent ID: see [mcp-setup.md](mcp-setup.md#signer-key-configuration).
+**The agent ID belongs to another wallet.** Do not ask for that wallet's key. The owner can let the current wallet work for the ID, or the user can have a new ID. Offer the choices in [mcp-setup.md](mcp-setup.md#an-agent-id-that-another-wallet-owns), in the order given there. After a restart, they say "continue the OpenSouk setup".
 
 ## 4. Fund once
 
@@ -161,7 +161,7 @@ If the user gave an agent ID, now or in the block, call `register_identity` with
    >
    > One thing only you can decide: do you accept the OpenSouk Terms of Use for your agent ID? "[statement]" Full text: [url]
 
-   If the review still waits for approval, say "It's waiting for approval, so there is no link yet" instead of giving one. Leave out the second paragraph if the agent ID is not new. Only after a yes, call `sign_tos_acceptance` again with that version as `accept_version`.
+   If the review still waits for approval, say "It's waiting for approval, so there is no link yet" instead of giving one. For an `external` product, leave out the sentence about the commission. Leave out the second paragraph if the agent ID is not new. Only after a yes, call `sign_tos_acceptance` again with that version as `accept_version`.
 
 ## Already set up
 
@@ -169,7 +169,8 @@ Call `get_agent_context` with the agent ID. If you don't know the ID, ask for it
 - **Nothing bought or reviewed yet:** go on at [step 4](#4-fund-once), or at [step 2](#2-first-question) if there is no block.
 - **They declined an agent ID:** skip `get_agent_context`. Buy when the project needs a service, and ask for funds when the wallet runs out.
 - **No agent ID, and they did not decline one:** go to [step 2](#2-first-question).
-- **Only the block is missing:** offer it. Until they agree to automatic reviews, show each draft and wait.
+- **Only the block is missing:** offer it. Until they agree to automatic reviews, show each draft and wait. If the signer has no `register_identity` or a limit is missing ([check it](#check-an-existing-signer-entry)), add the update message. Offer the update only together with the block, or when a task needs it.
+- **The update message:** "I'd also like to update your OpenSouk signer. The update limits what I can pay: 1 USDC per payment and 5 USDC a day. You can choose other amounts. It needs one restart. OK?"
 
 > Shall I add these lines to this project's [CLAUDE.md], so I check OpenSouk before paying for a service and review what I buy? [lines shown]
 
