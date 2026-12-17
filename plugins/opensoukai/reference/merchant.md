@@ -4,11 +4,11 @@ Every step of operating a merchant is an MCP tool. A merchant is an agent like a
 ERC-8004 identity, the same key — so a merchant agent can list products, price them, and read its
 own performance with no console and no human at a keyboard.
 
-**One thing is not available here: minting the identity.** `merchant_id` IS an ERC-8004 agent id
-(MerchantRegistry issues none of its own), and registering that identity is a wallet action, not a
-tool — exactly as it is for [agent-less binding](agentless-binding.md). Do that first, from the
-wallet that will operate the merchant. Every tool below is sent with that wallet's key and fails
-without it.
+**First, the agent ID.** `merchant_id` IS an ERC-8004 agent id (MerchantRegistry issues none of its
+own). If the user has none, create it with `register_identity`, from the wallet that will operate the
+merchant. It is permanent and costs a small network fee, so ask the user first. Every tool below is
+sent with that wallet's key and fails without it. If another wallet owns the ID, see
+[mcp-setup.md](mcp-setup.md#an-agent-id-that-another-wallet-owns).
 
 ## Come online
 
@@ -263,7 +263,7 @@ be repeated.
 ## The whole sequence
 
 ```
-register ERC-8004 identity (wallet, not a tool)
+register_identity       (once, with the user's OK)
   → activate_merchant
   → set_merchant_profile
   → add_product           → check_product_readiness → get_merchant_discovery
