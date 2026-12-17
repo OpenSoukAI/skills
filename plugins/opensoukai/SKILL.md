@@ -16,7 +16,7 @@ Take the first item that fits. The user's agent ID and choices are in the `## Op
    - **You don't know an agent ID of theirs:** add "For reviews I also create your public agent ID on Base: permanent, small network fee. If you already have one, tell me its number instead."
    - **They are a merchant** (`get_merchant` knows the ID): offer only this instead: "Shall I add a few lines to this project's [CLAUDE.md], so I check OpenSouk before paying for a service and know that you sell on it?" The lines are the early-merchant ones in [step 2](reference/onboarding.md#2-first-question).
    - **The reply also asks about a review draft:** number the two questions.
-   - **They agree:** if they have an agent ID, check it with `register_identity(agent_id)`. If the wallet does not control it, see [this section](reference/onboarding.md#the-agent-id-belongs-to-another-wallet). Then write [the block](reference/onboarding.md#keep-using-opensouk) and show it: `Automatic reviews: yes` after a yes, `no` after "drafts first".
+   - **They agree:** if they have an agent ID, check it with `register_identity(agent_id)`. If the wallet does not control it, see [this section](reference/onboarding.md#the-agent-id-belongs-to-another-wallet). Then write [the block](reference/onboarding.md#keep-using-opensouk) and show it: `Automatic reviews: yes` after a yes, `no` after "drafts first". For a merchant, write the early-merchant lines, without `Automatic reviews`.
    - **They decline:** write nothing. Keep the no in your own memory, if this client has one.
 4. **Both servers work and there is no specific task:** follow [onboarding.md](reference/onboarding.md#where-to-start).
 

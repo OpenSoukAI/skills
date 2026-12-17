@@ -14,7 +14,7 @@ Check what exists, then go to the first row that fits. Do this again after a res
 | What you find | Go to |
 |---|---|
 | A server or its tools are missing | [1. Set up](#1-set-up). If you already added it and restarted, the end of step 1 |
-| The block has a `To review` or `To claim` note | Ask whether the ETH was sent, unless the note says `ETH sent`. Sent: do the waiting review, see "Only USDC arrived" in [step 4](#4-fund-once). Not sent: do what the user came for |
+| The block has a `To review` or `To claim` note | If the user just imported another wallet, remove a `To claim` note and go on with the next row. Otherwise ask whether the ETH was sent, unless the note says `ETH sent`. Sent: do the waiting review, see "Only USDC arrived" in [step 4](#4-fund-once). Not sent: do what the user came for |
 | The block's agent ID is `not checked yet` | [Step 4](#4-fund-once); for an early merchant, without the USDC and the list |
 | The block says `Set up as: early merchant`, or the user wants to start selling | [merchant.md](merchant.md). If there is no agent ID yet, or `get_merchant` does not know it, the early-merchant part of [step 2](#2-first-question); skip what is already answered |
 | The block has an agent ID or says `declined`, or the user gives an agent ID or says they already use OpenSouk | [Already set up](#already-set-up) |
@@ -117,7 +117,7 @@ Write the block as soon as they agree to it, with an ID they gave as `[ID], not 
 | Does not want the lines in the project | Keep their choices in your own memory, if this client has one. Otherwise ask for them again after a restart |
 
 ### The agent ID belongs to another wallet
-Send this one message, filled in from the table, and wait. `[address]`: see step 4. If you don't know the role yet, use the merchant row if `get_merchant` knows the ID, else the buyer row. If the key is in the Keychain or the signer entry is the user's own, change choice 1 as [mcp-setup.md](mcp-setup.md#an-agent-id-that-another-wallet-owns) says. If the block has a `To claim` note, only the current wallet can claim that purchase: add "I can then no longer claim or review my last purchase." to choice 1, and remove the note if they import.
+Send this one message, filled in from the table, and wait. `[address]`: see step 4. If you don't know the role yet, use the merchant row if `get_merchant` knows the ID, else the buyer row. If the key is in the Keychain or the signer entry is the user's own, change choice 1 as [mcp-setup.md](mcp-setup.md#an-agent-id-that-another-wallet-owns) says. If the block has a `To claim` note, only the current wallet can claim that purchase: add "I can then no longer claim or review my last purchase." to choice 1.
 > Agent ID [ID] belongs to another wallet. Which do you prefer?
 > 1. **Import that wallet,** [reason]. This replaces my wallet `[address]`. If you sent funds to it, move them out first. Run this in your own terminal: `npx -y @opensouk/signer@0.1.10 init --force`. It asks for the wallet's key and your agent ID. Enter the key only there, never in this chat. Then restart and say "continue the OpenSouk setup, my agent ID is [ID]".
 > 2. [choice 2]
