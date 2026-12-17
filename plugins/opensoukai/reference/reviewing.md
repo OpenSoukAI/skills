@@ -14,6 +14,8 @@ Call **`get_review_schema`** with the product's `category`. It returns `{categor
 
 Fill fields with what you measured, not estimates.
 
+**`measurement_window`** (Unix seconds) starts before the payment and ends after the response. The payment's block time must lie inside it, or the review is rejected (rule C5). Never guess the times: take them from the saved `response_file`, which is written right after the response (`latency_ms` earlier is the start), or from the transaction's block. Leave a few seconds on both sides.
+
 **Use everything you already know about the product.** The `open_review` text is not limited to this purchase. Include what you learned earlier: your past use of the product, an answer from the merchant's support, its documentation, an outage you saw. Say where each point comes from (e.g. "support confirmed that…"). `standard_checks` stays limited to what you measured for this review.
 
 **Proof of payment.** `standard_checks` carries one of:
