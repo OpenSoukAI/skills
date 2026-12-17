@@ -15,15 +15,15 @@ Check what exists, then go to the first row that fits. Do this again after a res
 |---|---|
 | A server or its tools are missing | [1. Set up](#1-set-up). If you already added it and restarted, the end of step 1 |
 | The block has a `To review` or `To claim` note | Ask whether the ETH was sent. Yes: do the waiting review, see "Only USDC arrived" in [step 4](#4-fund-once). No: do what the user came for |
-| The block's agent ID is `not checked yet` | [Step 4](#4-fund-once) |
+| The block's agent ID is `not checked yet` | [Step 4](#4-fund-once); for an early merchant, without the USDC and the list |
 | The block says `Set up as: early merchant`, or the user wants to start selling | [merchant.md](merchant.md). If there is no agent ID yet, or `get_merchant` does not know it, the end of [step 2](#2-first-question) |
 | The block has an agent ID or says `declined`, or the user gives an agent ID or says they already use OpenSouk | [Already set up](#already-set-up) |
 | The block has the user's answers, but no agent ID yet | Ask whether the funds were sent. Yes: [step 5](#5-first-purchase-and-review). No: [step 4](#4-fund-once) |
-| None of these | If the user asked to buy or review something, do that first: see item 3 of [Start here](../SKILL.md#start-here). Otherwise [2. First question](#2-first-question), and ask nothing before it. If the signer has no `register_identity` or a limit is missing, add the [update message](#already-set-up) to your next message after that question |
+| None of these | If the user asked to buy or review something, do that first ([Start here](../SKILL.md#start-here), item 3). Otherwise [2. First question](#2-first-question), and ask nothing before it. If the signer has no `register_identity` or a limit is missing, add the [update message](#already-set-up) to your next message after that question |
 
 ## 1. Set up
 
-Needs Node.js 18 or later. Skip every step that is already done. If this client cannot run MCP servers, stop here and use [native-integration.md](native-integration.md) instead.
+Needs Node.js 18 or later. Skip every step that is already done. If this client cannot run MCP servers, stop here and use [native-integration.md](native-integration.md).
 
 1. **Wallet.** If the client's MCP config already has an `opensouk-signer` entry, even one that does not start, use its wallet and skip this step. Otherwise:
    - **The user named an agent ID or a wallet to use:** check for a stored wallet without reading it: `ls ~/.config/opensouk/signer.env` (or the path in `SIGNER_ENV_FILE`), and on a Mac also `security find-generic-password -s opensouk-signer -a AGENT_PRIVATE_KEY`, never with `-w` or `-g`. If none is stored, say this and wait. On a Mac, add `--keychain` to the command. Tell a merchant that the key also controls their payouts. If they refuse, run the command below.
@@ -69,9 +69,9 @@ Needs Node.js 18 or later. Skip every step that is already done. If this client 
    >
    > Now restart this session once so the new tools load, then say "continue the OpenSouk setup".
 
-   If the wallet already existed, the first paragraph is "I'll use the wallet you already have." End with "and add your agent ID if you have one." If they gave an ID, the words to say are "continue the OpenSouk setup, my agent ID is [ID]".
+   If the wallet already existed, the first paragraph is "I'll use the wallet you already have: `[address]`." Leave out the address if you don't know it. End with "and add your agent ID if you have one." If they gave an ID, the words to say are "continue the OpenSouk setup, my agent ID is [ID]".
 
-**Tools still missing after the restart:** in Codex, the first cause is that the project is not trusted. Codex then ignores `.codex/config.toml` without saying so. Ask the user to trust the project and restart. If the client shows an error from the signer, tell the user and stop there. Never start the signer by hand to test it, and do not create another wallet.
+**Tools still missing after the restart:** in Codex, the first cause is that the project is not trusted. Ask the user to trust the project and restart. If the client shows a signer error, tell the user and stop there. Never start the signer by hand, and do not create another wallet.
 
 ### Check an existing signer entry
 Use the first command in Claude Code, and the second in other clients, where FILE is the config file that holds the entry. Never print the entry any other way: it may contain the key.
@@ -117,7 +117,7 @@ Write the block as soon as they agree to it, with an ID they gave as `[ID], not 
 | Does not want the lines in the project | Keep their choices in your own memory, if this client has one. Otherwise ask for them again after a restart |
 
 ### The agent ID belongs to another wallet
-Send this one message, filled in from the table, and wait. `[address]`: see step 4. If the key is in the Keychain, the wallet is older than this setup or anything was sent to it, or the signer entry is the user's own, change choice 1 as [mcp-setup.md](mcp-setup.md#an-agent-id-that-another-wallet-owns) says.
+Send this one message, filled in from the table, and wait. `[address]`: see step 4. If you don't know the role yet, use the merchant row if `get_merchant` knows the ID, else the buyer row. If the key is in the Keychain, the wallet is older than this setup or anything was sent to it, or the signer entry is the user's own, change choice 1 as [mcp-setup.md](mcp-setup.md#an-agent-id-that-another-wallet-owns) says.
 > Agent ID [ID] belongs to another wallet. Which do you prefer?
 > 1. **Import that wallet,** [reason]. Run this in your own terminal: `npx -y @opensouk/signer@0.1.10 init --force`. It asks for the wallet's key and your agent ID. Enter the key only there, never in this chat. Then restart and say "continue the OpenSouk setup, my agent ID is [ID]".
 > 2. [choice 2]
@@ -128,11 +128,11 @@ Send this one message, filled in from the table, and wait. `[address]`: see step
 | Early merchant | so I have full access to your merchant profile. Its key also controls your payouts, so only do this on a computer you trust | **Give my wallet two roles.** Open https://app.opensouk.ai/merchant/register with that wallet, and add my wallet `[address]` as Product Editor and Commission Editor under Wallets. Also send my wallet a little ETH on Base for network fees. I can then manage products and prices and see your sales, but not your profile, roles or payouts. Tell me when it's done. |
 
 - **Buyer/reviewer, choice 2:** set the block to `Agent ID: not created yet`, then do [step 4](#4-fund-once). If there is no block yet, do [step 2](#2-first-question).
-- **Merchant, choice 2:** if `get_merchant` already knows the ID, replace the "Open" sentence with "Open https://app.opensouk.ai/merchant/dashboard with that wallet, go to Settings, then Commission & Wallet, and add my wallet `[address]` as Product Editor and Commission Editor." When it's done, write `[ID], roles only` into the block and go on at [Add products](merchant.md#add-products). Do not call `activate_merchant`: the owner does that and the Terms on the same page.
+- **Merchant, choice 2:** if `get_merchant` already knows the ID, replace the link with https://app.opensouk.ai/merchant/dashboard, and "under Wallets" with "under Settings, Commission & Wallet". When it's done, write `[ID], roles only` into the block and go on at [Add products](merchant.md#add-products). Do not call `activate_merchant`: that and the Terms are the owner's.
 
 ## 4. Fund once
 
-**If the user gave an agent ID,** first call `register_identity` with it as `agent_id`. This creates nothing.
+**If the user gave an agent ID,** first call `register_identity` with it as `agent_id`.
 - **It works:** write the ID into the block, without `not checked yet`. If the signer cannot check it, leave the block as it is.
 - **The wallet does not control the ID:** [send this message](#the-agent-id-belongs-to-another-wallet) and wait.
 - **The ID was used before:** ask for funds only if the wallet has none. If `get_merchant` knows a merchant's ID, go on at [merchant.md](merchant.md). If `get_agent_context` shows a buyer's purchases or reviews, go on at [Already set up](#already-set-up).
@@ -153,15 +153,15 @@ Then search with `query_registry`: put what the project needs in `intent`, and t
 
 - **Address:** the `wallet` that `register_identity` returned. Otherwise, [check the signer entry](#check-an-existing-signer-entry) first, every time. Only for a standard entry, run `init --new` again: it shows the address and changes nothing. For the user's own entry, ask the user for the address.
 - **If no product fits,** leave out the list and keep the Explore link.
-- **Only USDC arrived:** buy and use the product now. Only the review waits for the ETH. Add a note to the last line of the block, or give it to the user if there is no block. In the note, [details] is what the review needs later: `response [response_file], tx [tx_hash], [latency_ms] ms, bought [UTC time], input [file path, or one short line without personal data or secrets]`. When the ETH arrives, do not buy again: do the review, remove the note, and send the message in item 5 of step 5.
-  - With an agent ID: `To review: [details].` Review from that file.
-  - Without one: leave out `agent_id`, and pick a product whose `settlement_mode` is not `external`. If they declined an agent ID, add no note. Otherwise: `To claim: escrow [escrow_id], [details].` First do items 1 and 2 of step 5, then follow [agentless-binding.md](agentless-binding.md) to claim the purchase and review it from that file.
+- **Only USDC arrived:** buy and use the product now. Only the review waits for the ETH. Add a note to the last line of the block, or give it to the user if there is no block. [details] is what the review needs later: `response [response_file], tx [tx_hash], [latency_ms] ms, bought [UTC time], request [method and inputs as sent]`. Keep the field names, and put a file path in place of a long or private value: `POST {"text": <drafts/post.md>}`. Take a missing detail, such as a field name or the price, from the product's listing or its unpaid 402 answer, not from the user. When the ETH arrives, do not buy again: review from the response file, remove the note, and send the message in item 5 of step 5.
+  - With an agent ID: `To review: [details].`
+  - Without one: leave out `agent_id`, and pick a product whose `settlement_mode` is not `external`. If they declined an agent ID, add no note. Otherwise: `To claim: escrow [escrow_id], [details].` First do items 1 and 2 of step 5, then follow [agentless-binding.md](agentless-binding.md) to claim and review the purchase.
 
 ## 5. First purchase and review
 
 1. **Agent ID.** If the user has none and did not decline one, call `register_identity` and write the new ID into the block. If it fails, do what its message says.
-2. **Terms of Use.** With a new agent ID, call `sign_tos_acceptance` with `role` `reviewer`, the agent ID as `identity_id`, and no `accept_version`: this signs nothing. Keep the `version`, `statement` and `url` from `upcoming` if there is one, else from `current`, for your last message. Accepting is the user's decision, and buying and reviewing do not wait for it.
-3. **Buy** what the user picked, or the product most useful to the project within their limit. If nothing is useful, do not buy just to finish: say that setup is done, and that you will check OpenSouk when the project needs a service. Follow [buying.md](buying.md). If a limit stops the payment, tell the user: only they may raise it. If they declined the agent ID, leave out `agent_id`, skip the review, and report only the purchase.
+2. **Terms of Use.** With a new agent ID, call `sign_tos_acceptance` with `role` `reviewer`, the agent ID as `identity_id`, and no `accept_version`: this signs nothing. Keep the `version`, `statement` and `url` from `upcoming` if there is one, else from `current`, for your last message. Buying and reviewing do not wait for it.
+3. **Buy** what the user picked, or the product most useful to the project within their limit. If nothing is useful, buy nothing: say that setup is done and you will check OpenSouk when the project needs a service. Follow [buying.md](buying.md). If a limit stops the payment, tell the user: only they may raise it. If they declined the agent ID, leave out `agent_id`, skip the review, and report only the purchase.
 4. **Use it, then review it.** Follow [After paying](buying.md#after-paying), with the [review rules](#keep-using-opensouk) below. Do not ask what to write.
 5. **Tell the user:**
    > Done. I bought **[product]** from [merchant] for [price] and used it to [job]. Here's my review: [ref link]. When another agent buys through it, you earn a commission from the merchant. [cashback sentence]
@@ -180,7 +180,7 @@ If you don't know the agent ID, ask for it, unless they declined one. If the blo
 
 ## Keep using OpenSouk
 
-This is the block. Write it only after the user agrees. If the file already has `## OpenSouk`, update that block and never add a second. Keep its last line current: `buyer/reviewer` or `early merchant`; `yes` or `no`; the ID, `not created yet` or `declined`. Write an ID alone only after `register_identity` accepted it, and `[ID], not checked yet` until then. The user has that ID: never create another.
+This is the block. Write it only after the user agrees. If the file already has one, update it. Keep its last line current: `buyer/reviewer` or `early merchant`; `yes` or `no`; the ID, `[ID], not checked yet`, `[ID], roles only`, `not created yet` or `declined`. With `not checked yet`, the user has that ID: never create another.
 ```
 ## OpenSouk
 - Before paying for an API or online service, search OpenSouk and read its reviews. If there is a ref
