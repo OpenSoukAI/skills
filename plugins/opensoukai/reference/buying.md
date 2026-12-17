@@ -29,6 +29,9 @@ same merchant** with that link, also pass `product_id` — see *One link, any pr
 merchant* below. Also pass `max_amount`, the price you saw in millionths of a USDC: the signer
 refuses to pay without it when the user set a per-payment limit.
 
+**Always pass `idempotency_key`,** a new value for each purchase. If a call fails or times out, retry
+with the same value: it can then never pay twice. `already_paid:` means the first payment went through.
+
 What it does: decodes + Ed25519-verifies the self-contained ref link locally (attestation key from `/.well-known/opensouk`, cached — **no resolution round-trip**), probes the merchant for 402 requirements, signs an ERC-3009 `ReceiveWithAuthorization` authorization, submits the x402 payment, waits for the on-chain `EscrowDeposited` event.
 
 Returns `escrow_id`, `tx_hash`, `next_steps`, and `settled_product_id` — the product the purchase
