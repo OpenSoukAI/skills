@@ -71,9 +71,8 @@ Keys are parsed and validated once at boot — a bad key fails the signer at sta
 
 The user imports that wallet, or keeps its key out of the signer: a buyer gets a new ID, a merchant gives the signer's wallet two roles. The messages are in [onboarding.md](onboarding.md#the-agent-id-belongs-to-another-wallet).
 
-**Importing.** Only the user runs `init`, in their own terminal. It asks for the key with the input hidden, then for the agent ID, and checks that the key belongs to the ID's owner or its agent wallet. `--force` replaces the stored key. Change the message when one of these is true:
+**Importing.** Only the user runs `init`, in their own terminal. It asks for the key with the input hidden, then for the agent ID, and checks that the key belongs to the ID's owner or its agent wallet. `--force` replaces the stored key, names the wallet it replaces and keeps a backup of its key. Change the message when one of these is true:
 - **The key is in the Keychain** (`init --new` says so): add `--keychain`.
-- **The current wallet is older than this setup, or anything was sent to it:** add "This replaces my wallet `[address]`, so move its funds out first." `init --force` names the wallet it replaces and keeps a backup of its key.
 - **The signer entry is the user's own:** its key wins over the one `init` stores. The user replaces the key in their entry instead.
 
 After the restart, you sign and pay from the imported wallet, so that wallet needs the funds.
