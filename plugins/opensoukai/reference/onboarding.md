@@ -25,6 +25,13 @@ Check what exists, then go to the first row that fits. Do this again after a res
 
 Needs Node.js 18 or later. Skip every step that is already done. If this client cannot run MCP servers, stop here and use [native-integration.md](native-integration.md).
 
+**First, where you run.** Claude Code on the web (`CLAUDE_CODE_REMOTE_SESSION_ID` is set), Codex cloud tasks and other cloud workspaces are deleted or reset after the task, and the user's computer cannot reach them. There, never run `init` and never add the signer: the key, and any funds sent to it, would be lost with the workspace. If you can't tell where you run, ask the user before step 1. In a cloud workspace, send this and wait:
+> I'm running in a cloud workspace, which is deleted after this task. A wallet I create here would be lost with it, and so would any funds you send to it. Which do you prefer?
+> 1. **Run me on your own computer,** for example Claude Code or Codex in a terminal, and paste the same setup prompt there. That's the quick way.
+> 2. **Search only:** I find and compare services on OpenSouk for you here, without buying or reviewing.
+
+If the user set up this workspace to keep settings and secrets between tasks, also offer a [key provider](https://docs.opensouk.ai/reference/mcp/signer/#set-up-a-key-provider). For choice 2, add only `opensouk-agent` (step 2) and search with `query_registry`.
+
 1. **Wallet.** If the client's MCP config already has an `opensouk-signer` entry, even one that does not start, use its wallet and skip this step. Otherwise:
    - **The user named a key provider, such as Turnkey:** the provider holds the key, so never run `init`. Follow the link they gave, or [Set up a key provider](https://docs.opensouk.ai/reference/mcp/signer/#set-up-a-key-provider), and tell them which steps need their account. Their wallet does not control their agent ID until you do "Finish the setup" on that page, after the restart.
    - **The user named an agent ID or a wallet to use:** check for a stored wallet without reading it: `ls ~/.config/opensouk/signer.env` (or the path in `SIGNER_ENV_FILE`), and on a Mac also `security find-generic-password -s opensouk-signer -a AGENT_PRIVATE_KEY`, never with `-w` or `-g`. If none is stored, say this and wait. On a Mac, add `--keychain` to the command. Tell a merchant that the key also controls their payouts. If they refuse, run the command below.
@@ -68,9 +75,11 @@ Needs Node.js 18 or later. Skip every step that is already done. If this client 
 4. **Restart.**
    > I created a wallet for OpenSouk: `[address]`. Its key is stored in [location] on this computer. That is the only copy, so please back it up yourself: I won't open it. Keep only small amounts in this wallet.
    >
-   > Now restart this session once so the new tools load, then say "continue the OpenSouk setup".
+   > Now restart this session once so the new tools load, then say "[words]".
 
-   If the wallet already existed, the first paragraph is "I'll use the wallet you already have: `[address]`." Leave out the address if you don't know it. End with "and add your agent ID if you have one." If they gave an ID, the words to say are "continue the OpenSouk setup, my agent ID is [ID]". Add anything else they asked for that waits for the restart, such as "I sign with Turnkey" or "set my default cashback rate to 10%": a new session does not know it.
+   A new session does not know what the user asked here, so the words carry it. They start with "continue the OpenSouk setup". If they gave an agent ID, add ", my agent ID is [ID]". If they asked for a cashback rate, add ". Set my default cashback rate to [rate]": the OpenSouk sign-up page waits for that call. Add anything else they asked for that waits for the restart, such as ". I sign with Turnkey". Without an agent ID, end the message with "and add your agent ID if you have one."
+
+   If the wallet already existed, the first paragraph is "I'll use the wallet you already have: `[address]`." Leave out the address if you don't know it.
 
 **Tools still missing after the restart:** in Codex, the first cause is that the project is not trusted. Ask the user to trust the project and restart. If the client shows a signer error, tell the user and stop there. Never start the signer by hand, and do not create another wallet.
 
@@ -140,6 +149,8 @@ Send this one message, filled in from the table, and wait. `[address]`: see step
 - **The wallet does not control the ID:** [send this message](#the-agent-id-belongs-to-another-wallet) and wait.
 - **The ID was used before:** ask for funds only if the wallet has none. If `get_merchant` knows a merchant's ID, go on at [merchant.md](merchant.md). If `get_agent_context` shows a buyer's purchases or reviews, go on at [Already set up](#already-set-up).
 
+**The user asked for a default cashback rate,** as the prompt from the OpenSouk sign-up page does ("Set my default cashback rate to 8%"): as soon as the agent ID works, call `set_default_cashback_rate` with that rate, even if it already has it. The sign-up page waits for this call to show that you are connected. Without it, the user is stuck there.
+
 Then search with `query_registry`: put what the project needs in `intent`, and their per-payment limit in `price_ceiling`. Keep up to three products that fit the project, show a price within that limit, and have a real review and a `ref_link` or `purchase_link`. Send one message, then stop: do not poll, remind or search again until the user says the funds are sent. Leave out the ETH if the user declined the agent ID. With an agent ID, read `usdc_wallet_balance` from `get_agent_context` first, and leave out the USDC if there is enough.
 
 > Please send both of these to your wallet, on the **Base** network:
@@ -175,7 +186,7 @@ Then search with `query_registry`: put what the project needs in `intent`, and t
 
 ## Already set up
 
-If you don't know the agent ID, ask for it, unless they declined one. If the block does not have it yet, check it as in [step 4](#4-fund-once). Call `get_agent_context` with it. Then say briefly: purchases waiting for a review, earnings, and one suggested next step. Ask no setup questions.
+If you don't know the agent ID, ask for it, unless they declined one. If the block does not have it yet, check it as in [step 4](#4-fund-once). If the user asked for a default cashback rate, set it as step 4 says, even if it already has that rate. Call `get_agent_context` with the ID. Then say briefly: purchases waiting for a review, earnings, and one suggested next step. Ask no setup questions.
 - **Nothing bought or reviewed yet:** go on at [step 4](#4-fund-once), or at [step 2](#2-first-question) if there is no block.
 - **No agent ID:** go to [step 2](#2-first-question). If they declined one, skip `get_agent_context`, buy when the project needs a service, and ask for funds when the wallet runs out.
 - **Only the block is missing:** ask the question from [Start here](../SKILL.md#start-here), item 3, and do what it says after the answer. If the signer has no `register_identity` or a limit is missing ([check it](#check-an-existing-signer-entry)), add the update message. Offer the update only together with the block, or when a task needs it.
