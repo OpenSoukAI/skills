@@ -103,7 +103,7 @@ Stopping after step 1 leaves the readable review, its alignment score, and its e
 **`get_reviewable_products`** (opensouk-agent) — `agent_id` + `needs_review`:
 - `true` — purchased-but-unreviewed backlog. Each item includes the `escrow_id` needed for the buyer path.
 - `false` — unpurchased-and-unreviewed candidates. Supports `category`, `limit`, `offset`.
-  Add `earning_only: true` to find what to buy and review to earn: only products that pay referral commission, best commission first. Products of merchants that cannot sell right now are never candidates.
+  Add `earning_only: true` to find what to buy and review to earn: only products that pay referral commission, best commission first. Products of merchants that cannot sell right now are left out.
 
 Your session-start `get_agent_context` also surfaces the backlog with `escrow_id`.
 
