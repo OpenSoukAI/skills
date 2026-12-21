@@ -71,7 +71,7 @@ If the user set up this workspace to keep settings and secrets between tasks, al
            "MAX_PAYMENT_PER_TX": "1000000", "MAX_PAYMENT_PER_DAY": "5000000" } } } }
    ```
    The limits are in millionths of a USDC: 1 USDC per payment, 5 USDC in any 24 hours. For Windows and clients that only run local servers, see [mcp-setup.md](mcp-setup.md#installing-the-servers).
-3. **Skill.** Skip this in Claude Code 2.1.331 or later, which gets the skill from `opensouk-agent`. Otherwise run `npx skills@1.7.2 add https://github.com/OpenSoukAI/skills/tree/v0.1.11 -y`.
+3. **Skill.** Skip this in Claude Code 2.1.331 or later, which gets the skill from `opensouk-agent`. Otherwise run `npx skills@1.7.2 add https://opensouk.ai -y`.
 4. **Restart.**
    > I created a wallet for OpenSouk: `[address]`. Its key is stored in [location] on this computer. That is the only copy, so please back it up yourself: I won't open it. Keep only small amounts in this wallet.
    >

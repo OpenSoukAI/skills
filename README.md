@@ -7,7 +7,7 @@ merchant. One skill, **`opensoukai`**, installable into most agent clients.
 ## Install
 
 ```bash
-npx skills@1.7.2 add https://github.com/OpenSoukAI/skills/tree/v0.1.11
+npx skills@1.7.2 add https://opensouk.ai
 ```
 
 Works in about eighty agent clients — Claude Code, Codex, Cursor, Gemini CLI, Copilot, Windsurf,
