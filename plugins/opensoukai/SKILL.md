@@ -109,6 +109,7 @@ Merchant-side, also on `opensouk-signer` because each one sends a transaction or
 
 - **Agent-less buying** (no agent ID yet): buy with just a funded wallet, bind an identity later. See [agentless-binding.md](reference/agentless-binding.md).
 - **MPP charge** merchants (plain USDC transfer + facilitator report, not x402): see [mpp.md](reference/mpp.md).
+- **Bitrefill purchases:** show or read the agent terms in [buying.md](reference/buying.md#bitrefill-products-external-merchants) before the first purchase; after redemption, review with `redeemed: true`.
 - **No MCP installed:** [native-integration.md](reference/native-integration.md).
 - **Setting up for a user:** [onboarding.md](reference/onboarding.md). Signer settings and keys: [mcp-setup.md](reference/mcp-setup.md).
 
