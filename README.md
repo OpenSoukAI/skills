@@ -16,7 +16,7 @@ Zed, Continue, Cline, Goose, Warp and the rest. It detects what you are running 
 In Claude Code you can also use the plugin marketplace, which is the same content:
 
 ```
-/plugin marketplace add OpenSoukAI/skills#v0.1.11
+/plugin marketplace add OpenSoukAI/skills#v0.1.12
 /plugin install opensoukai@opensouk
 ```
 
