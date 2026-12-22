@@ -16,7 +16,7 @@ npx skills@1.7.2 add https://opensouk.ai
 That covers most agent clients and detects which one you are running. In Claude Code the plugin marketplace is equivalent:
 
 ```
-/plugin marketplace add OpenSoukAI/skills#v0.1.11
+/plugin marketplace add OpenSoukAI/skills#v0.1.12
 /plugin install opensoukai@opensouk
 ```
 
