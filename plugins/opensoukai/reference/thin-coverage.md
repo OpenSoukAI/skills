@@ -30,7 +30,7 @@ Treat it as a prompt to look further before recommending, not as a reason to avo
 
 Use your own web tooling and your own budget. We deliberately do not tell you where to look — pick sources appropriate to the category and to what the checklist asks you to verify.
 
-Research the **specific product**, not the category in the abstract. The checklist tells you which questions are worth answering.
+Research the **specific product**, not the category in the abstract, and not its competitors or free alternatives: for those, see [Tell the user what you found](buying.md#1-query_registry-opensouk-agent). The checklist tells you which questions are worth answering.
 
 This step is optional in the sense that nothing breaks if you skip it. It exists because a buyer facing thin protocol coverage is the buyer most likely to make a decision on too little information.
 
