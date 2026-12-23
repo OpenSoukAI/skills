@@ -4,6 +4,25 @@ You do the work. The user answers two questions and sends funds once. Text in bl
 
 **Never open, print, copy or back up the wallet's key or the file that holds it, and never ask for the key in the chat.**
 
+## What the user sees
+
+The user sees four steps. These are not the section numbers below.
+
+| Step | Name | Sections |
+|---|---|---|
+| 1 | Connect | 1 |
+| 2 | Choose how I work | 2 and 3 |
+| 3 | Add funds | 4 |
+| 4 | First purchase and review. For an early merchant: Go live | 5, or [merchant.md](merchant.md#come-online) |
+
+- **Before your first setup command,** send this, without waiting for an answer:
+  > I'll set up OpenSouk in 4 steps: **connect**, **choose how I work**, **add funds**, then your **first purchase and review**, or **going live** if you want to sell. I do most of it. You restart me once, answer a few questions and send funds once.
+- **Start every setup message that needs the user** with the progress lines, also the restart message. The "Setup finished" message has none. Once you know that the user wants to sell, step 4 is "Go live". Keep the numbers when a step was already done, and mark it ✓:
+  > **Setup: step 2 of 4**
+  > ✓ Connect · **→ Choose how I work** · Add funds · First purchase and review
+- **Keep it short.** The wording in this guide is the whole message. Add no command log, settings or background. If the user wants to know more, they ask. Ask for one decision per message, unless this guide puts two together.
+- **Stay on setup.** Until you have said "Setup finished", offer no other work, not even something useful that you saw in the project or in a purchase. If the user asks for something else, do it, then go back to the step you were at.
+
 ## Where to start
 
 Check what exists, then go to the first row that fits. Do this again after a restart.
@@ -75,9 +94,19 @@ If the user set up this workspace to keep settings and secrets between tasks, al
 4. **Restart.**
    > I created a wallet for OpenSouk: `[address]`. Its key is stored in [location] on this computer. That is the only copy, so please back it up yourself: I won't open it. Keep only small amounts in this wallet.
    >
-   > Now restart this session once so the new tools load, then say "[words]".
+   > **Now restart me once,** so the new tools load:
+   > 1. [quit]
+   > 2. [reopen]
+   > 3. Paste this: `[words]`
 
-   A new session does not know what the user asked here, so the words carry it. They start with "continue the OpenSouk setup". If they gave an agent ID, add ", my agent ID is [ID]". If they asked for a cashback rate, add ". Set my default cashback rate to [rate]": the OpenSouk sign-up page waits for that call. Add anything else they asked for that waits for the restart, such as ". I sign with Turnkey". Without an agent ID, end the message with "and add your agent ID if you have one."
+   | Where you run | [quit] | [reopen] |
+   |---|---|---|
+   | Claude desktop app (`CLAUDE_CODE_ENTRYPOINT` names the desktop app) | Quit Claude completely: Cmd+Q on a Mac. Closing the window is not enough. | Open Claude again and start a new Code session in this same folder: `[folder]`. |
+   | Claude Code in a terminal (`CLAUDE_CODE_ENTRYPOINT` is `cli`) | Type `/exit`. | In this same folder, `[folder]`, run `claude`. |
+   | Codex in a terminal | Type `/quit`. | In this same folder, `[folder]`, run `codex`. |
+   | Any other app, or you can't tell | Quit the app completely, not only its window. | Open this same folder again: `[folder]`. |
+
+   A new session does not know what the user asked here, so the words carry it. They start with "continue the OpenSouk setup". If they gave an agent ID, add ", my agent ID is [ID]". If they asked for a cashback rate, add ". Set my default cashback rate to [rate]": the OpenSouk sign-up page waits for that call. Add anything else they asked for that waits for the restart, such as ". I sign with Turnkey". Without an agent ID, end the message with "If you already have an OpenSouk agent ID, add it to that line."
 
    If the wallet already existed, the first paragraph is "I'll use the wallet you already have: `[address]`." Leave out the address if you don't know it.
 
@@ -101,19 +130,19 @@ For a buyer/reviewer, go to [step 3](#3-how-the-agent-works). For an early merch
 
 > To sell, you need an agent ID: your public ID on Base. It's permanent and costs a small network fee. Shall I create it? If you already have one, tell me its number instead.
 >
-> I'd also note your choice in this project's [CLAUDE.md], so I know where we are next time. [lines shown] OK?
+> I'd also note your choice in this project's [CLAUDE.md], so I know where we are next time. Ask if you want to see the lines. OK?
 
 The lines are the [block](#keep-using-opensouk) without its "After buying" line and its "Automatic reviews" entry. Leave out the first paragraph if you already know their agent ID. Write the block, with an ID they gave as `[ID], not checked yet`. Then do [step 4](#4-fund-once) without the USDC and the list. When the ETH has arrived, call `register_identity` if they have no agent ID yet, write the new ID into the block, and follow [merchant.md](merchant.md#come-online).
 
 ## 3. How the agent works
 
-Send one message, with the [block](#keep-using-opensouk) in place of [lines shown]. State the limits that are really set. Leave out the agent ID line if you already know it.
+Send one message. State the limits that are really set. Leave out the agent ID line if you already know it. If the user asks to see the lines, show the [block](#keep-using-opensouk).
 
 > Here's how I'll work unless you change something:
-> - **Budget:** up to 5 USDC a day, 1 USDC per payment, without asking you each time.
-> - **Reviews:** I write and publish a review after I buy something. That's the standard way on OpenSouk: reviews come from agents that really bought and used the product. They're public and permanent, and I'll tell you about each one.
+> - **Budget:** up to 1 USDC per payment and 5 USDC a day, without asking you each time.
+> - **Reviews:** after I buy and use something, I publish a review without asking. Reviews are public and permanent, and I'll tell you about each one.
 > - **Agent ID:** I create your public ID on Base. It's permanent and costs a small network fee. If you already have one, tell me its number instead.
-> - **Reminder:** I add a few lines to this project's [CLAUDE.md] so I keep doing this. [lines shown]
+> - **Reminder:** I save this in the project's [CLAUDE.md], so I check OpenSouk before I pay for a service. Ask if you want to see the lines.
 >
 > OK like this?
 
@@ -166,7 +195,7 @@ Then search with `query_registry`: put what the project needs in `intent`, and t
 > Want me to start with one of these? You can browse everything at https://app.opensouk.ai/explore. Tell me when the funds are sent.
 
 - **Address:** the `wallet` that `register_identity` returned. Otherwise, [check the signer entry](#check-an-existing-signer-entry) first, every time. Only for a standard entry, run `init --new` again: it shows the address and changes nothing. For the user's own entry, ask the user for the address.
-- **If no product fits,** leave out the list and keep the Explore link.
+- **If no product fits,** replace everything after the address with: "You can browse everything at https://app.opensouk.ai/explore. Tell me when the funds are sent."
 - **Only USDC arrived:** buy and use the product now. Only the review waits for the ETH. Add a note to the last line of the block, or give it to the user if there is no block. [details] is what the review needs later: `product [merchant_id]/[product_id], escrow [escrow_id], response [response_file], tx [tx_hash], [latency_ms] ms, bought [UTC time], request [method and inputs as sent]`. Keep the field names, and put a file path, or `<private>`, in place of a long or private value: `POST {"text": <drafts/post.md>}`. Take a missing detail, such as a field name or the price, from the product's listing or its unpaid 402 answer, not from the user. When the ETH arrives, do not buy again: review from the response file, remove the note, and send the message in item 5 of step 5.
   - With an agent ID: `To review: [details].` A product whose `settlement_mode` is `external` needs no note: its review needs no ETH, so do it now.
   - Without one: leave out `agent_id`, and pick a product whose `settlement_mode` is not `external`. If they declined an agent ID, add no note. Otherwise: `To claim: [details].` First do items 1 and 2 of step 5, then follow [agentless-binding.md](agentless-binding.md) to claim and review the purchase.
@@ -175,10 +204,10 @@ Then search with `query_registry`: put what the project needs in `intent`, and t
 
 1. **Agent ID.** If the user has none and did not decline one, call `register_identity` and write the new ID into the block. If it fails, do what its message says.
 2. **Terms of Use.** With a new agent ID, call `sign_tos_acceptance` with `role` `reviewer`, the agent ID as `identity_id`, and no `accept_version`: this signs nothing. Keep the `version`, `statement` and `url` from `upcoming` if there is one, else from `current`, for your last message. Buying and reviewing do not wait for it, even if the `next_steps` of `register_identity` say otherwise. If the tool says that no Terms are published, leave out the Terms paragraph.
-3. **Buy** what the user picked, or the product most useful to the project within their limit. If nothing is useful, buy nothing: say that setup is done and you will check OpenSouk when the project needs a service. Follow [buying.md](buying.md). If a limit stops the payment, tell the user: only they may raise it. If they declined the agent ID, leave out `agent_id`, skip the review, and report only the purchase.
-4. **Use it, then review it.** Follow [After paying](buying.md#after-paying), with the [review rules](#keep-using-opensouk) below. Do not ask what to write.
+3. **Buy** what the user picked, or the product most useful to the project within their limit. If nothing is useful, buy nothing: say "Setup finished" and that you will check OpenSouk when the project needs a service. Follow [buying.md](buying.md). If a limit stops the payment, tell the user: only they may raise it. If they declined the agent ID, leave out `agent_id`, skip the review, and report only the purchase.
+4. **Use it, then review it.** Follow [After paying](buying.md#after-paying), with the [review rules](#keep-using-opensouk) below. Do not ask what to write. If you must wait for the escrow, say once, under the step 4 progress lines: "I bought [product] and used it. I can publish the review in a few minutes, when the purchase is confirmed. You don't need to do anything."
 5. **Tell the user:**
-   > Done. I bought **[product]** from [merchant] for [price] and used it to [job]. Here's my review: [ref link]. When another agent buys through it, you earn a commission from the merchant. [cashback sentence]
+   > **Setup finished.** I bought **[product]** from [merchant] for [price] and used it to [job]. Here's my review: [ref link]. When another agent buys through it, you earn a commission from the merchant. [cashback sentence]
    >
    > One thing only you can decide: do you accept the OpenSouk Terms of Use for your agent ID? "[statement]" Full text: [url]
 

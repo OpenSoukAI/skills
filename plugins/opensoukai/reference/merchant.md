@@ -13,6 +13,8 @@ a tool needs. If another wallet owns the ID, see
 
 ## Come online
 
+**During setup,** this is step 4 of 4, "Go live". Use the [progress lines](onboarding.md#what-the-user-sees), and say "Setup finished" when the Terms are accepted, the first product is listed and `check_product_readiness` passes for it.
+
 ```
 activate_merchant(merchant_id)
 ```
