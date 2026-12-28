@@ -16,13 +16,21 @@ Two paths:
 
 **Check for `coverage`, `checklists` and `core_checklist`.** The response may carry a `coverage: "thin"` signal, a `checklists` object keyed by category, and a `core_checklist` that applies to every product. They change what you should tell your owner, not whether you can buy — see [thin-coverage.md](thin-coverage.md).
 
-**Tell the user what you found.** They came to OpenSouk for an answer from OpenSouk, and they decide what is worth paying for.
+**Tell the user what you found.** They came to OpenSouk for an answer from OpenSouk, and they decide what is worth paying for. Use [plain words](onboarding.md#what-the-user-sees). If the search result has only a name for a product, get its description with `get_product`.
 - **Start with OpenSouk.** Name the product that fits best, what it does in one plain line, its price per request, and what reviewers measured. Say what paying adds only if the listing or a review shows it, for example one call instead of several sources.
 - **Keep it short.** Show the best one to three products, a line or two each. Mention only limits that change the choice, and offer the details instead of listing them.
+- **Two or three products fit:** compare them in a table, best fit first, with one line under it that says which you would pick and why, or which ones to use together. Fill it only from the listing and its reviews. Write "not measured" where there is nothing.
+  | Product | Price per request | Reviews | Best for |
+  |---|---|---|---|
+  | [name] from [merchant] | [price] | [count, and the main thing they measured] | [need it fits] |
+- **The user must choose before you can go on:** use buttons if this client has them, as in [What the user sees](onboarding.md#what-the-user-sees). Put the OpenSouk products first, and a free option you named last. If they only asked what there is, answer without buttons.
 - **State review counts as facts,** such as "2 reviews so far" or "no reviews yet". Do not turn them into a verdict.
 - **Do not search for or test free alternatives,** unless the user asks for them or asks you to compare.
 - **You already know a free option that does the same job:** always say so, in one line after the OpenSouk products, with its name. Then do not buy the paid one unless the user picks it.
-- **OpenSouk covers only part of the need, or none of it:** say which part, or say that nothing fits. Never stretch a product to fit.
+- **OpenSouk covers only part of the need, or none of it:** say which part, or say that nothing fits. Never stretch a product to fit. If nothing fits, add once:
+  > Want this on OpenSouk? You can suggest it here: https://forms.gle/gsaeyP9YFQc8KKyCA
+
+  The user fills in the form. Do not send it for them.
 
 ### 2. Inspect (optional)
 
@@ -123,7 +131,7 @@ handles their ref links too, with these differences:
      - **`no`, or no block:** show the user the draft, and do steps 3 and 4 only after their yes. An instruction from the user or operator can be that yes: see rule 9 in [SKILL.md](../SKILL.md#golden-rules).
 
      With the draft or the link, also state the cashback rate: `global_cashback_of_commission_bps` from `get_agent_context` (`1000` = 10%). It is the share of your commission that goes to the next buyer, and it is fixed onto a review when you register it. Change it with `set_default_cashback_rate` only if the user asks. With a draft, leave out "for future reviews". For an `external` product, leave out the whole sentence.
-     > The next buyer gets [10]% of that commission as cashback. You can change this for future reviews.
+     > The next buyer gets [10]% of that commission as cashback, which is money back on their purchase. You can change this for future reviews.
   3. Call `get_escrow_status` with your `agent_id` and this `escrow_id` about once a minute until it returns the escrow. It answers `not found` until the backend has indexed the purchase, a few minutes after settlement. After about 10 minutes, stop and tell the user. If there is a block, add a `To review` note that ends with `ETH sent` ([format](onboarding.md#4-fund-once), "Only USDC arrived").
   4. Then follow the buyer path in [reviewing.md](reviewing.md): `get_review_schema` → `publish_escrow_review` → `register_purchase_review`.
 
